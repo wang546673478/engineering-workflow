@@ -1,0 +1,24 @@
+# Whole-workflow Subagent Delegation Plan
+
+Plan r6 · based on confirmed [Spec r5](agent-delegation-spec.md), [Baseline](baseline-review.md), and published 1.17.0 commit `9b6a9c02d99fc74b02ab5f65f9bf1e5a5033f072` (tree `3ac3545c8b2dc33886ba17be49ca1772beb48ed6`).
+
+## Implementation order
+
+0. **Register before source edits.** Register `TASK-RA-01` in the manifest with links to this Plan, confirmed Spec, applicable Baseline, traceability, authorization and impact record. Preserve `approval_required: true`; set `task.approval` to approved with an evidence file containing the user's actual authorization statement and Spec r5 scope. Set `TASK-RA-01` as `workflow.active_task` and retain the prior task and its approval history. Record the required checks. Verify the registered authorization and scope through the normal change entry. No workflow source or guidance file is edited before this registration is valid.
+1. **Update the main entry and adoption guidance.** Update the skill entry, README, project `AGENTS.md`, generated guidance template, and project clauses to require actual delegation at applicable stages, including small fixes, while preserving the lead agent's user-facing decisions and integration responsibilities.
+2. **Update stage references.** Cover adoption and skill selection, baseline and defect investigation, requirements and decisions, planning and independent review, implementation, documentation, testing and review, recovery, handoff, delivery and publication preparation. Specify task inputs, independence, write ownership, isolated resources, serialization, integration and final-tree verification.
+3. **Synchronize task evidence and release metadata.** Update current Baseline facts, impact and traceability in the registered Task, then synchronize `VERSION`, frontmatter, README, `agents/openai.yaml`, and `CHANGELOG.md` to 1.18.0 Unreleased. Keep the confirmed Spec immutable.
+4. **Integrate and exercise the behavior.** Delegate isolated documentation and validation work with explicit inputs and write scopes. Perform real delegation and review where the host supports it. Use labeled isolated simulations for capacity-full and unsupported-host cases when those states do not occur naturally. Integrate results, resolve conflicts from evidence, and have an uninvolved agent review the complete final tree. Run the declared checks for the registered Task and record exact results and tree.
+5. **Replay the patch.** Apply the complete 1.18.0 increment to a second isolated copy of the same published 1.17.0 base and compare the resulting complete Git tree with the verified candidate. Preserve the original 1.17.0 publication working tree.
+6. **Prepare publication.** Complete the project's exact-diff review and applicable `commit`/`committed` gates for the exact tree. Keep publication preparations and evidence associated with `TASK-RA-01`.
+7. **Publish to the authorized GitHub `main`.** The isolated clone's `origin` may point to the local source checkout and is read-only for the base; never push to it. Immediately before publication, verify the source project's configured push URL is `https://github.com/wang546673478/engineering-workflow.git` and the target branch is `main`. Fetch that verified URL explicitly into the isolated clone's `refs/remotes/origin/main`, verify its current head and expected 1.17.0 ancestry, and serialize updates to this branch. Record the URL, fetched SHA and branch. If the target advanced, rebase or recreate the candidate on the fetched head and rerun affected checks before presenting the exact diff and passing publication gates. Push only the verified candidate to the verified GitHub URL and verify the GitHub remote SHA. Do not create a tag or Release, deploy, or update external projects.
+
+The batch changes workflow guidance and metadata only. It does not change checker behavior, test definitions, executable project code, or existing approval pathways. User authorization covers the confirmed Spec r5 implementation and requested GitHub publication, subject to repository-protected-path review and exact-tree gates.
+
+## Technical decisions
+
+- The lead agent assigns versioned inputs, scope, expected output, and writable resources, then integrates returned work and resolves conflicts from evidence.
+- Parallel writing is limited to isolated resources. Shared files, manifest state, indexes, databases, ports, generated files, and build outputs use one writer, isolated instances, or serialized assignments.
+- A reviewer did not author or implement the content under review. The integrated tree is reviewed by an agent who did not implement the relevant contributions.
+- Existing project approval conditions and required checks remain effective. Confirmed Spec scope does not authorize work outside it.
+- `TASK-RA-01` is the active task before the first workflow source edit. All implementation and validation commands use that task and its declared checks.

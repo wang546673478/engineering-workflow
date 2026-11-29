@@ -1,6 +1,6 @@
 # Spec 确认后的 Plan / Task 子智能体编写与复核候选 / 2026-11-29
 
-**当前状态**　用户明确了规划分工。项目已有 Baseline 和相关基础文档，用户确定 Spec 后，由子智能体直接编写和修订 Plan / Task，再由子智能体复核。用户进一步选择在复核通过后直接实施，现已用本仓库的新流程变更启动第一轮，对应 [Spec r1](spec-led-implementation-spec.md) 的 Plan / Task r2 通过独立复核，本仓已完成本地实施和验证。2026-11-29 用户另行授权将 1.17.0 候选上传 GitHub，当前准备受保护文件审阅和精确树门禁。
+**当前状态**　1.17.0 已于 2026-11-29 发布至 GitHub `main`，提交为 `9b6a9c02d99fc74b02ab5f65f9bf1e5a5033f072`。用户已确认本文件[全流程委派 Spec r5](agent-delegation-spec.md)，并授权按该 Spec 实施 1.18.0 和上传 GitHub。当前执行任务为 [TASK-RA-01](agent-delegation-task.md)，原授权和复核历史保留在下文。
 
 **用户澄清**　2026-11-29（Asia/Shanghai），用户说「我想的是用户定制好spec后,就派出子智能体进行task/plan的符合编写等工作,期间对照baseline进行处理,直达子智能体复核task/plan没有问题为止」。早期候选把初稿交给主智能体，本次更新按用户澄清调整编写职责。
 
@@ -572,3 +572,7 @@ Local implementation checks are complete; publication to `origin/main` is separa
 | REQ-DGF-03 / AT-DGF-03 | PL-DGF-02 | Each Task selects its check set by actual impact and explicit project-wide policy; failed checks cannot be dropped or weakened. |
 | REQ-DGF-04 / AT-DGF-04 | PL-DGF-02 | Reports remain bound to exact trees; receipt-only work uses applicable Task checks and preserves project-mandated exact-tree commit/committed verification. |
 | AT-DGF-05 | PL-DGF-03..05 | Workflow, approvals, existing gate definitions, commands, timeouts, coverage and CI remain unchanged; validation status is in the active Task. |
+
+## Whole-workflow subagent delegation / 2026-11-29
+
+The user confirmed Spec r5 and authorized implementation of 1.18.0 and publication to GitHub. Plan r6 and Task r6 passed independent review against the published 1.17.0 commit `9b6a9c02d99fc74b02ab5f65f9bf1e5a5033f072`, tree `3ac3545c8b2dc33886ba17be49ca1772beb48ed6`. TASK-RA-01 is active before workflow-source edits. Publication target is the verified GitHub repository's `main` branch. Preparation uses a separate worktree; the source checkout from the 1.17.0 publication task is preserved. Assignment evidence, validation, isolated replay, and publication receipt are recorded in [TASK-RA-01](agent-delegation-task.md).

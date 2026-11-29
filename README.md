@@ -1,6 +1,6 @@
 # Engineering Workflow
 
-Version: `1.17.0` · License: [MIT](LICENSE) · Changes: [CHANGELOG.md](CHANGELOG.md)
+Version: `1.18.0` · License: [MIT](LICENSE) · Changes: [CHANGELOG.md](CHANGELOG.md)
 
 一个面向软件工程与持续需求讨论的 Codex skill。它帮助 Agent 从功能变化的讨论开始，维护需求、模块关系、接口契约、业务流程、数据库字典和验证证据。
 
@@ -115,9 +115,9 @@ Agent负责源码和字段语义核验，用户审核具体版本、调查范围
 
 延后讨论也保留所属功能、已有结论、待决问题、影响/依赖和恢复条件；进入依赖它的设计或实施前回看。模块讨论收敛时，集中核对需求摘要、本次变化、待定/延后事项及关联影响，再由用户审核该模块。讨论中持续保存，每轮不另设集中门禁或重复要求审核；后续只重审变化影响的部分。首次接管仍须满足基线审阅条件。新项目、重大变更按项目适用的实施授权路径推进。
 
-已有有效 Baseline 且项目规则与实际检查入口支持按 Spec 授权时，用户可明确授权实施某版 Spec。一个子智能体编写 Plan 和 Task，另一个独立对照 Spec、Baseline 和源码证据复核。修订稿复核通过后，在已授权范围内直接实施。需要用户决定的重大需求缺口只暂停依赖该决定的工作。现行阶段或 strict 检查要求具体方案批准时，继续使用项目原审批路径。 [采用条件](references/adoption-lifecycle.md#按-spec-授权实施的采用条件) · [检查器核验范围](references/checker.md#按-spec-授权与现有检查器)
+工程流程各阶段都把可独立交付的工作实际分派给子智能体，小修也适用。主智能体整合并负责终稿，按风险安排独立复核；用户决定和项目要求的人类批准仍由用户作出。具备名额时直接新建，资源不足时遵循已记录的恢复路径。已有有效 Baseline 且项目规则与实际检查入口支持按 Spec 授权时，用户可明确授权实施某版 Spec。子智能体编写 Plan 和 Task，一位或多位未参与编写的子智能体独立对照 Spec、Baseline 和源码证据复核。终稿复核通过后，在已授权范围内直接实施。需要用户决定的重大需求缺口只暂停依赖该决定的工作。现行阶段或 strict 检查要求具体方案批准时，继续使用项目原审批路径。 [采用条件](references/adoption-lifecycle.md#按-spec-授权实施的采用条件) · [检查器核验范围](references/checker.md#按-spec-授权与现有检查器)
 
-Agent 应简短告知本轮更新位置和剩余待定项；保存失败时如实说明。检查器只核验已声明的机械证据，没有会话消息输入，无法发现完全未落盘的需求或替代用户判断。当前规则修改与验证状态见 [TASK-CONTINUITY-01](planning/continuous-requirements-task.md)。
+Agent 应简短告知本轮更新位置和剩余待定项；保存失败时如实说明。检查器只核验已声明的机械证据，没有会话消息输入，无法发现完全未落盘的需求或替代用户判断。1.18.0 当前实现与验证状态见 [TASK-RA-01](planning/agent-delegation-task.md)。
 
 ## 版本与 CHANGELOG
 

@@ -392,3 +392,9 @@ The authorized 1.16.0 local implementation defaults to the smallest complete cau
 ## 按 Spec 直接实施的授权检查切片 / 2026-11-29
 
 来源为现有 HEAD 1ba2acdf1cdafa19ad4e6b42165cd8d30e3ccf8f 的 check_project.py 和本仓工程清单。本仓选择 delta-v1，未声明 workflow.stage 或结构化批准策略。change 对本批所选任务检查 task.approval 及指向的证据文件，approval-evidence 报告为非必需的 legacy_unverified。独立规划复核的语义和版本由智能体实际核对。启用阶段检查的项目在实施时校验方案批准和实施授权的关联，strict 还按其所声明的结构与顺序校验证据。这些结果是源码能力现状和兼容边界。对应本批工件见 [Task](spec-led-implementation-task.md)。
+
+## Current whole-workflow delegation baseline / 1.18.0
+
+Source revision: published 1.17.0 commit `9b6a9c02d99fc74b02ab5f65f9bf1e5a5033f072` (tree `3ac3545c8b2dc33886ba17be49ca1772beb48ed6`). Current Task: [TASK-RA-01](agent-delegation-task.md).
+
+This batch updates engineering instructions, adoption guidance, stage references and delivery records. It changes no executable application code, API or database contract, checker implementation, CI workflow, required-check command, timeout or test coverage. Existing approval rules remain effective. The 1.17.0 published source facts remain applicable because the batch changes documentation and skill metadata only.

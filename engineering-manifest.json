@@ -2,9 +2,9 @@
   "schema_version": 1,
   "workflow": {
     "active_baseline": "BASELINE",
-    "active_spec": "SPEC_LED_SPEC",
-    "active_plan": "SPEC_LED_PLAN",
-    "active_task": "TASK-SI-01",
+    "active_spec": "RA_SPEC",
+    "active_plan": "RA_PLAN",
+    "active_task": "TASK-RA-01",
     "policy_version": "delta-v1"
   },
   "environment": {
@@ -561,6 +561,30 @@
       "id": "SPEC_LED_TASK",
       "path": "planning/spec-led-implementation-task.md",
       "kind": "task",
+      "required": true
+    },
+    {
+      "id": "RA_SPEC",
+      "path": "planning/agent-delegation-spec.md",
+      "kind": "spec",
+      "required": true
+    },
+    {
+      "id": "RA_PLAN",
+      "path": "planning/agent-delegation-plan.md",
+      "kind": "plan",
+      "required": true
+    },
+    {
+      "id": "RA_TASK",
+      "path": "planning/agent-delegation-task.md",
+      "kind": "task",
+      "required": true
+    },
+    {
+      "id": "RA_TRACE",
+      "path": "planning/review-allocation.md",
+      "kind": "traceability",
       "required": true
     }
   ],
@@ -1289,6 +1313,26 @@
       "id": "REQ-SI-04",
       "document": "SPEC_LED_SPEC",
       "index": "TRACE"
+    },
+    {
+      "id": "REQ-RA-01",
+      "document": "RA_SPEC",
+      "index": "RA_TRACE"
+    },
+    {
+      "id": "REQ-RA-02",
+      "document": "RA_SPEC",
+      "index": "RA_TRACE"
+    },
+    {
+      "id": "REQ-RA-03",
+      "document": "RA_SPEC",
+      "index": "RA_TRACE"
+    },
+    {
+      "id": "REQ-RA-04",
+      "document": "RA_SPEC",
+      "index": "RA_TRACE"
     }
   ],
   "acceptance": [
@@ -2042,6 +2086,26 @@
       "id": "AT-SI-04",
       "document": "SPEC_LED_SPEC",
       "index": "TRACE"
+    },
+    {
+      "id": "AT-RA-01",
+      "document": "RA_SPEC",
+      "index": "RA_TRACE"
+    },
+    {
+      "id": "AT-RA-02",
+      "document": "RA_SPEC",
+      "index": "RA_TRACE"
+    },
+    {
+      "id": "AT-RA-03",
+      "document": "RA_SPEC",
+      "index": "RA_TRACE"
+    },
+    {
+      "id": "AT-RA-04",
+      "document": "RA_SPEC",
+      "index": "RA_TRACE"
     }
   ],
   "modules": [
@@ -8068,6 +8132,122 @@
           ]
         }
       }
+    },
+    {
+      "id": "TASK-RA-01",
+      "batch_id": "TASK-RA-01-BATCH-01",
+      "scale": "feature",
+      "requirement_ids": [
+        "REQ-RA-01",
+        "REQ-RA-02",
+        "REQ-RA-03",
+        "REQ-RA-04"
+      ],
+      "acceptance_ids": [
+        "AT-RA-01",
+        "AT-RA-02",
+        "AT-RA-03",
+        "AT-RA-04"
+      ],
+      "module_ids": [
+        "instructions",
+        "governance"
+      ],
+      "depends_on": [],
+      "status": "in_progress",
+      "impact_document": "RA_TASK",
+      "required_checks": [
+        "TEST",
+        "COMPILE",
+        "GUIDANCE-COMPILE"
+      ],
+      "approval_required": true,
+      "approval": {
+        "status": "approved",
+        "evidence": "planning/agent-delegation-task.md",
+        "user_statement": "按这份 Spec r5 直接开始实施 1.18.0, 然后上传github",
+        "approved_at": "2026-11-29",
+        "scope": "Implement the confirmed Spec r5 requirements REQ-RA-01 through REQ-RA-04 and acceptance criteria AT-RA-01 through AT-RA-04 in 1.18.0, then publish this implementation to GitHub subject to the project's exact-diff review and delivery gates.",
+        "task_id": "TASK-RA-01"
+      },
+      "artifact_links": {
+        "baseline": "BASELINE",
+        "spec": "RA_SPEC",
+        "plan": "RA_PLAN",
+        "task": "RA_TASK",
+        "traceability": "RA_TRACE"
+      },
+      "artifact_revisions": {
+        "baseline": "Published 1.17.0 commit 9b6a9c02d99fc74b02ab5f65f9bf1e5a5033f072, tree 3ac3545c8b2dc33886ba17be49ca1772beb48ed6",
+        "spec": "Whole-workflow delegation Spec r5, confirmed 2026-11-29",
+        "plan": "Whole-workflow delegation Plan r6, independently reviewed",
+        "task": "TASK-RA-01 r6"
+      },
+      "skill_review": {
+        "catalog_source": "Session Skills catalog",
+        "checked_at": "2026-11-29 Asia/Shanghai",
+        "scope": "Whole-workflow subagent delegation guidance and 1.18.0 publication.",
+        "recheck": "Recheck if the task expands to checker implementation, runtime behavior, or external projects.",
+        "candidates": [
+          {
+            "id": "engineering-workflow",
+            "source": "SKILL.md",
+            "version_or_release_date": "1.17.0",
+            "decision": "adopted",
+            "reason": "Governs the workflow and the project's authority, evidence, and delivery rules.",
+            "evidence": [
+              "SKILL.md",
+              "references/baseline-linked-artifacts.md",
+              "references/implementation-workflow.md"
+            ]
+          },
+          {
+            "id": "skill-creator",
+            "source": "C:/Users/54667/.codex/skills/.system/skill-creator/SKILL.md",
+            "version_or_release_date": "not provided",
+            "decision": "adopted",
+            "reason": "Provides scope and validation guidance for the skill update.",
+            "evidence": [
+              "C:/Users/54667/.codex/skills/.system/skill-creator/SKILL.md"
+            ]
+          }
+        ]
+      },
+      "documentation_impact": {
+        "workflow": {
+          "when_paths": [
+            "SKILL.md",
+            "AGENTS.md",
+            "assets/templates/AGENTS.engineering.md",
+            "references",
+            "VERSION",
+            "README.md",
+            "CHANGELOG.md",
+            "agents"
+          ],
+          "document_ids": [
+            "RA_SPEC",
+            "RA_PLAN",
+            "RA_TASK",
+            "RA_TRACE",
+            "BASELINE",
+            "IMPACT"
+          ]
+        },
+        "governance": {
+          "when_paths": [
+            "engineering-manifest.json",
+            "planning"
+          ],
+          "document_ids": [
+            "RA_SPEC",
+            "RA_PLAN",
+            "RA_TASK",
+            "RA_TRACE",
+            "IMPACT"
+          ]
+        }
+      }
     }
   ],
   "control_plane": {
@@ -8097,8 +8277,8 @@
       "CONTRACT",
       "FLOW"
     ],
-    "source_revision": "72c75f9b37b7669619d7dceca821de5ba90c3024 + TASK-VERIFICATION-CLOSURE-01 guidance/governance update",
-    "scope": "BASELINE-ISSUE23-02 plus Issue24 and the approved 1.12.0 workflow-efficiency guidance. The 1.12.0 task records separate full gates for content, committed content and a later publication-receipt tree. The source guidance required final convergence but did not explain candidate-tree freeze or post-gate receipt storage. This correction adds exact commit/tree binding and a policy-aware receipt path while preserving all prior approval, command, timeout, coverage, checker and CI requirements. No Liantong files are changed."
+    "source_revision": "historical application-fact baseline 72c75f9b37b7669619d7dceca821de5ba90c3024; current published guidance revision 9b6a9c02d99fc74b02ab5f65f9bf1e5a5033f072 (1.17.0, executable application code unchanged)",
+    "scope": "BASELINE-ISSUE23-02 plus Issue24 and the approved 1.12.0 workflow-efficiency guidance. The 1.12.0 task records separate full gates for content, committed content and a later publication-receipt tree. The source guidance required final convergence but did not explain candidate-tree freeze or post-gate receipt storage. This correction adds exact commit/tree binding and a policy-aware receipt path while preserving all prior approval, command, timeout, coverage, checker and CI requirements. The current 1.18.0 documentation-only delegation update changes no Liantong files, application code, API/database contract, checker behavior or CI."
   },
   "exclude_paths": [
     ".git",

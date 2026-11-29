@@ -177,3 +177,14 @@ Task: [TASK-DEFECT-GATE-GUIDANCE-01](defect-gate-guidance-task.md); Assessment/S
 ## 1.17.0 publication extension / 2026-11-29
 
 The user authorized publishing this candidate to `origin/main` by normal fast-forward. The exact current diff includes protected workflow guidance, manifest, VERSION, and CHANGELOG changes. No force push, tag, Release, deployment, or external-project update is included. A human must review the exact staged protected diff before the one-run local approval signal, then the unchanged commit/committed exact-tree gates run. Hosted quality review remains subject to its own current environment rules.
+
+## Current whole-workflow delegation impact / 1.18.0
+
+Task: [TASK-RA-01](agent-delegation-task.md); confirmed Spec: [r5](agent-delegation-spec.md); Plan: [r6](agent-delegation-plan.md); discussion history: [traceability](review-allocation.md).
+
+- Modules: workflow guidance, project entry/template, version metadata and governance records. No executable application code, API/database contract, checker behavior, CI configuration, or external project changes are in scope.
+- Guidance changes: delegate separable work at every applicable engineering stage, including small fixes. Keep user decisions, approval responsibilities and final integration with the lead agent. Use independent reviewers for the final planning and integrated implementation versions.
+- Coordination: give each assignment its source version, scope, expected result and writable resources. Isolate or serialize shared files and mutable environments. Verify cross-module behavior, tests and documentation against the final integrated tree.
+- Preserved behavior: existing approval pathways, check definitions, commands, timeouts, test coverage, repository control-plane protections and external-project boundaries.
+- Release: 1.17.0 to 1.18.0 / Unreleased. The user authorized implementation of the confirmed Spec r5 and GitHub publication. Publication remains subject to the project's exact protected-diff review and commit/committed gates; use the verified GitHub URL and `main` branch. No tag, Release, deployment or external-project action is included.
+- Verification: TEST, COMPILE, GUIDANCE-COMPILE, skill validation, reference and metadata checks, independent final-tree review and isolated patch replay are required. Results are recorded in the active Task.

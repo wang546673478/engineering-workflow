@@ -1,3 +1,9 @@
+# 1.18.0 / Unreleased
+
+- Require actual subagent delegation for separable work throughout applicable engineering stages, including small fixes, while keeping user decisions and project approvals with their authorized human owners.
+- Add risk- and dependency-based delegation, isolated write ownership, independent review of the final integrated changes, and capacity-aware dispatch and recovery.
+- Preserve project approval pathways, required checks, commands, timeouts, coverage, checker behavior, and external-project boundaries.
+
 # 1.17.0 / Unreleased
 
 - Allow implementation from an explicitly authorized Spec with a valid Baseline when project rules and checks support it. Have one subagent write the Plan and Task and another review the final revisions before implementation. Pause dependent work for unresolved product decisions and continue independently authorized and reviewed work.

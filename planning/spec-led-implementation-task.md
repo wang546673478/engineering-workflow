@@ -46,5 +46,5 @@
 
 - User statement: “上传到github” on 2026-11-29 (Asia/Shanghai). This authorizes publishing the completed 1.17.0 candidate from this task.
 - Target: `origin/main`, observed tracking SHA `1ba2acdf1cdafa19ad4e6b42165cd8d30e3ccf8f`. Publish by normal fast-forward only after exact protected-diff human review and the existing `commit`/`committed` gates. No force push, tag, Release, deployment, or external-project changes.
-- Status: authorized; the exact staged candidate is being prepared. The staged protected-file diff must be reviewed before supplying the one-run local control-plane approval. Any hosted reviewer-environment approval remains a separate platform event.
+- Status: published to GitHub `main` by normal fast-forward as commit `9b6a9c02d99fc74b02ab5f65f9bf1e5a5033f072` on 2026-11-29. Its tree `3ac3545c8b2dc33886ba17be49ca1772beb48ed6` matches the reviewed staged candidate. The exact protected-file review and commit/committed gates belong to that publication task; no tag, Release, deployment or external-project change occurred.
 - Scope and procedure: [Plan r3 GitHub publication extension](spec-led-implementation-plan.md#github-publication-extension--plan-si-01-r3).
