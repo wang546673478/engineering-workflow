@@ -169,3 +169,11 @@ Task: [TASK-DEFECT-GATE-GUIDANCE-01](defect-gate-guidance-task.md); Assessment/S
 - Preserved behavior: workflow stages, approval meanings, repository check definitions, commands, timeouts, test coverage and control-plane protections.
 - Release: 1.15.0 to 1.16.0 / Unreleased. The user separately authorized a normal fast-forward publication to `origin/main`; no force-push, deployment, tag, Release or external-project action is authorized.
 - Verification: focused guidance tests (33), unchanged TEST (292 tests), COMPILE, GUIDANCE-COMPILE and official skill quick validation passed before the publication-record update. Before local TypeScript runtime preparation, the first TEST attempt could not initialize the JS/TS relation suite and two dependent path-relation assertions had no evidence; the same required command passed after the lockfile-pinned runtime was installed in the ignored project directory. Existing staged and committed exact-tree checks remain pending the required human review of protected paths; no check definition changed.
+
+## 按 Spec 直接实施的本地试行 / 1.17.0
+
+本批对应 [Spec](spec-led-implementation-spec.md)、[Plan r2](spec-led-implementation-plan.md) 和 [Task r2](spec-led-implementation-task.md)，影响工作流说明、项目和接入模板规则、版本元数据及可追踪的实施证据。本仓沿用 task.approval 的文件与状态核对。智能体另行核对用户实际确认的 Spec、独立复核通过的 Plan / Task 和各自范围。适用项目可在独立复核通过后直接开工。本仓和已接入项目各自已有的提交控制规则仍适用，启用阶段或严格 Plan 审批的项目按其当前审批入口执行。此批无应用接口或数据迁移，核验范围为指导约定、模板同步和现有检查入口。
+
+## 1.17.0 publication extension / 2026-11-29
+
+The user authorized publishing this candidate to `origin/main` by normal fast-forward. The exact current diff includes protected workflow guidance, manifest, VERSION, and CHANGELOG changes. No force push, tag, Release, deployment, or external-project update is included. A human must review the exact staged protected diff before the one-run local approval signal, then the unchanged commit/committed exact-tree gates run. Hosted quality review remains subject to its own current environment rules.

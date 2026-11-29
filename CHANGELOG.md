@@ -1,3 +1,8 @@
+# 1.17.0 / Unreleased
+
+- Allow implementation from an explicitly authorized Spec with a valid Baseline when project rules and checks support it. Have one subagent write the Plan and Task and another review the final revisions before implementation. Pause dependent work for unresolved product decisions and continue independently authorized and reviewed work.
+- Document how compatible legacy manifests reference the user's authorization through their existing task approval and how agents record the independent technical review. Projects that use the current staged or strict gates continue using their applicable approval evidence.
+
 # 1.16.0 / Unreleased
 
 - Default defect plans to the smallest complete correction that removes a confirmed cause; classify symptom containment as mitigation with its deferral reason, residual/masking risk, revisit condition and validation.

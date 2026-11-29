@@ -2,9 +2,9 @@
   "schema_version": 1,
   "workflow": {
     "active_baseline": "BASELINE",
-    "active_spec": "DEFECT_GATE_SPEC",
-    "active_plan": "DEFECT_GATE_PLAN",
-    "active_task": "TASK-DEFECT-GATE-GUIDANCE-01",
+    "active_spec": "SPEC_LED_SPEC",
+    "active_plan": "SPEC_LED_PLAN",
+    "active_task": "TASK-SI-01",
     "policy_version": "delta-v1"
   },
   "environment": {
@@ -542,6 +542,24 @@
     {
       "id": "DEFECT_GATE_TASK",
       "path": "planning/defect-gate-guidance-task.md",
+      "kind": "task",
+      "required": true
+    },
+    {
+      "id": "SPEC_LED_SPEC",
+      "path": "planning/spec-led-implementation-spec.md",
+      "kind": "spec",
+      "required": true
+    },
+    {
+      "id": "SPEC_LED_PLAN",
+      "path": "planning/spec-led-implementation-plan.md",
+      "kind": "plan",
+      "required": true
+    },
+    {
+      "id": "SPEC_LED_TASK",
+      "path": "planning/spec-led-implementation-task.md",
       "kind": "task",
       "required": true
     }
@@ -1250,6 +1268,26 @@
     {
       "id": "RPT-10",
       "document": "ENGINEERING_WORKFLOW_REPORT_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-SI-01",
+      "document": "SPEC_LED_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-SI-02",
+      "document": "SPEC_LED_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-SI-03",
+      "document": "SPEC_LED_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-SI-04",
+      "document": "SPEC_LED_SPEC",
       "index": "TRACE"
     }
   ],
@@ -1983,6 +2021,26 @@
     {
       "id": "AT-DGF-05",
       "document": "DEFECT_GATE_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-SI-01",
+      "document": "SPEC_LED_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-SI-02",
+      "document": "SPEC_LED_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-SI-03",
+      "document": "SPEC_LED_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-SI-04",
+      "document": "SPEC_LED_SPEC",
       "index": "TRACE"
     }
   ],
@@ -7882,6 +7940,134 @@
       "verification_status": "Local implementation verification passed before the publication-record update: focused guidance tests 33; TEST 292 tests/203.876s; COMPILE; GUIDANCE-COMPILE; skill-creator quick_validate; independent semantic review; manifest document paths and git diff --check. Initial TEST failure before lockfile-pinned TypeScript setup is recorded in the Task. Exact-tree commit/committed gates remain pending protected-path human review.",
       "verification_evidence": "planning/defect-gate-guidance-task.md#environment-and-verification; publication status and gate evidence in #publication-authorization-and-target",
       "delivery_status": "Publication to origin/main is authorized and pending exact protected-file review, unchanged commit/committed gates, commit, fast-forward push and remote-SHA verification. No deployment, tag, Release or external-project change."
+    },
+    {
+      "id": "TASK-SI-01",
+      "batch_id": "TASK-SI-01-BATCH-01",
+      "scale": "feature",
+      "requirement_ids": [
+        "REQ-SI-01",
+        "REQ-SI-02",
+        "REQ-SI-03",
+        "REQ-SI-04"
+      ],
+      "acceptance_ids": [
+        "AT-SI-01",
+        "AT-SI-02",
+        "AT-SI-03",
+        "AT-SI-04"
+      ],
+      "module_ids": [
+        "instructions",
+        "governance"
+      ],
+      "depends_on": [],
+      "status": "complete",
+      "impact_document": "SPEC_LED_TASK",
+      "required_checks": [
+        "TEST",
+        "COMPILE",
+        "GUIDANCE-COMPILE"
+      ],
+      "approval_required": true,
+      "approval": {
+        "status": "approved",
+        "evidence": "planning/spec-led-implementation-task.md",
+        "user_statement": "我们现在可不可以按照这个流程进行?",
+        "approved_at": "2026-11-29",
+        "scope": "Local trial and guidance update for the agreed workflow, bounded by the requirements in Spec r1. This record cites the user's decision to proceed under the workflow.",
+        "task_id": "TASK-SI-01"
+      },
+      "publication_authorization": {
+        "status": "approved",
+        "user_statement": "上传到github",
+        "recorded_at": "2026-11-29T17:34:30+08:00",
+        "plan_revision": "PLAN-SI-01 r3 GitHub publication extension",
+        "scope": "Publish the completed 1.17.0 candidate to origin/main by normal fast-forward after human review of the exact protected-file diff and successful existing commit/committed gates. No force-push, tag, Release, deployment or external-project change.",
+        "target": {
+          "remote": "origin",
+          "branch": "main",
+          "basis": "origin/main tracking SHA matched the local base 1ba2acdf1cdafa19ad4e6b42165cd8d30e3ccf8f when publication was requested."
+        },
+        "evidence": "planning/spec-led-implementation-task.md#publication-authorization-and-target"
+      },
+      "delivery_status": "Authorized; exact staged diff review and protected exact-tree gates are pending.",
+      "artifact_links": {
+        "baseline": "BASELINE",
+        "spec": "SPEC_LED_SPEC",
+        "plan": "SPEC_LED_PLAN",
+        "task": "SPEC_LED_TASK",
+        "traceability": "TRACE"
+      },
+      "artifact_revisions": {
+        "baseline": "BASELINE plus 1ba2acdf1cdafa19ad4e6b42165cd8d30e3ccf8f affected-source review",
+        "spec": "SPEC-SI-01 r1",
+        "plan": "PLAN-SI-01 r3 GitHub publication extension",
+        "task": "TASK-SI-01 r3"
+      },
+      "skill_review": {
+        "catalog_source": "Session Skills catalog",
+        "checked_at": "2026-11-29 Asia/Shanghai",
+        "scope": "Local adoption and documentation of Spec-led implementation, plus authorized publication of the 1.17.0 candidate through the repository's protected Git workflow.",
+        "recheck": "Recheck if the task expands to executable approval contracts, remote target changes, or an external project.",
+        "candidates": [
+          {
+            "id": "engineering-workflow",
+            "source": "SKILL.md",
+            "version_or_release_date": "1.16.0",
+            "decision": "adopted",
+            "reason": "Governs this repository and defines the workflow being updated.",
+            "evidence": [
+              "SKILL.md",
+              "references/baseline-linked-artifacts.md",
+              "references/implementation-workflow.md"
+            ]
+          },
+          {
+            "id": "skill-creator",
+            "source": "C:/Users/54667/.codex/skills/.system/skill-creator/SKILL.md",
+            "version_or_release_date": "not provided",
+            "decision": "adopted",
+            "reason": "Provides scope, documentation, and behavioral validation guidance for an existing skill.",
+            "evidence": [
+              "C:/Users/54667/.codex/skills/.system/skill-creator/SKILL.md"
+            ]
+          }
+        ]
+      },
+      "documentation_impact": {
+        "workflow": {
+          "when_paths": [
+            "SKILL.md",
+            "AGENTS.md",
+            "assets/templates/AGENTS.engineering.md",
+            "references",
+            "VERSION",
+            "README.md",
+            "CHANGELOG.md",
+            "agents"
+          ],
+          "document_ids": [
+            "SPEC_LED_SPEC",
+            "SPEC_LED_PLAN",
+            "SPEC_LED_TASK",
+            "BASELINE",
+            "TRACE",
+            "IMPACT"
+          ]
+        },
+        "governance": {
+          "when_paths": [
+            "engineering-manifest.json",
+            "planning"
+          ],
+          "document_ids": [
+            "SPEC_LED_TASK",
+            "TRACE",
+            "IMPACT"
+          ]
+        }
+      }
     }
   ],
   "control_plane": {

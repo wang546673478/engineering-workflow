@@ -54,6 +54,12 @@ discovery 检查首次接管中的不完整事实基线，明确返回 `completi
 
 `committed` 用于 CI/受保护分支复核已生成的提交：checkout 必须位于 `--commit-ref`，按该 commit 与父提交（根提交则用空树）比较，并拒绝工作树/index 偏离提交树。CI 应对待合并的每个提交运行该模式；本地 hook 可被跳过，不能作为唯一门禁。复制 [POSIX 模板](../assets/templates/pre-commit.engineering) 或 [PowerShell 模板](../assets/templates/pre-commit.engineering.ps1) 作为本地 hook；CI checkout 每个待检 commit 后可调用 [POSIX CI 模板](../assets/templates/ci-committed.engineering) 或 [PowerShell CI 模板](../assets/templates/ci-committed.engineering.ps1)。两个 CI 模板都要求显式指定 commit SHA 和该提交的任务 ID。
 
+### 按 Spec 授权与现有检查器
+
+项目规则和实际检查入口支持时，可以依据用户明确授权实施的 Spec 版本与范围，在独立复核 Plan 和 Task 后开工。未声明 `workflow.stage` 和结构化批准策略的 legacy 清单，可以将真实用户授权记录用作 `task.approval.evidence`。在 `change`、`handoff`、`commit` 和 `committed` 中，`task-gate` 对需要批准的实施任务核对声明的批准状态和证据文件。复核者另在 Task 保存实际复核的 Spec、Baseline、Plan 和 Task 版本、范围及结论。实施前由智能体核对这些记录与当前实施范围是否匹配。Legacy 的 `workflow-lifecycle` 和 `approval-evidence` 仍按声明报告 `partial`。
+
+现行阶段检查在进入实施、验证或完成时，要求绑定具体方案版本的方案批准和实施授权。Strict 继续按结构化合同和项目启用的顺序检查执行。项目的实际入口要求这些证据时，按原批准路径处理。受保护文件提交仍以实际差异和项目的一次性批准规则为准。
+
 ### 保护检查规则和清单
 
 `commit` 和 `committed` 还会保护控制文件，默认包括传入的 manifest 和 `scripts/check_project.py`；manifest 可通过 `control_plane.protected_paths` 增加项目自己的规则文件、hook 和 CI 配置。版本文件和变更记录也属于本仓库的受保护范围。门禁会读取提交父版本的 manifest 来确定原有保护范围和批准变量名，因此本次提交不能靠删除保护配置或换一个批准变量来绕过检查。控制文件变更默认失败；人工检查变更后，需要在本地显式传入 `--allow-control-plane-change`，并在当前进程环境中设置父版本 manifest 声明的批准变量为 `1`。批准变量不能写在仓库文件或提交脚本里。

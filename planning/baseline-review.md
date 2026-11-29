@@ -388,3 +388,7 @@ The current defect workflow requires reproduction/localization, cause evidence, 
 The authorized 1.16.0 local implementation defaults to the smallest complete cause-removing correction, explicitly records symptom containment as mitigation, and selects checks at Task planning by impact plus project-wide policy. It retains failed-gate integrity and exact-tree evidence for tracked receipts. The unchanged TEST (292 tests), COMPILE and GUIDANCE-COMPILE pass; the official skill validator and independent semantic review also pass. The first TEST attempt exposed missing task-local TypeScript tooling and its affected source-relation failures; after installing the lockfile-declared runtime in the ignored project directory, the same command passed. Checker code/schema, CI, check definitions, commands, timeouts, coverage and external project behavior are unchanged.
 
 # Current baseline layout finding / 2026-10-30
+
+## 按 Spec 直接实施的授权检查切片 / 2026-11-29
+
+来源为现有 HEAD 1ba2acdf1cdafa19ad4e6b42165cd8d30e3ccf8f 的 check_project.py 和本仓工程清单。本仓选择 delta-v1，未声明 workflow.stage 或结构化批准策略。change 对本批所选任务检查 task.approval 及指向的证据文件，approval-evidence 报告为非必需的 legacy_unverified。独立规划复核的语义和版本由智能体实际核对。启用阶段检查的项目在实施时校验方案批准和实施授权的关联，strict 还按其所声明的结构与顺序校验证据。这些结果是源码能力现状和兼容边界。对应本批工件见 [Task](spec-led-implementation-task.md)。
