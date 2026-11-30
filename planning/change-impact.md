@@ -1,5 +1,15 @@
 # Current Impact Analysis Entry
 
+## Windows Actions checker console encoding defect / 2026-11-30
+
+Task: [TASK-WIN-OUTPUT-01](windows-ci-output-task.md). Affected checker: `scripts/check_project.py`; CLI contract: `docs/contracts.md`. Uploaded Windows report: `work/hosted-46345494863-15343882728.json`; runner log: `work/hosted-job-141606751594.log`.
+
+- Finding: all required checks passed and the UTF-8 report was written. Final CLI printing failed because the Windows Actions `cp1252` stdout could not encode the Chinese approval-evidence path. The diagnostic assertion then failed its precondition that TEST alone failed, so unittest did not start in that hosted run.
+- Correction: use ASCII-escaped JSON only for the console summary. Leave the UTF-8 report writer unchanged. Add a public-CLI regression using a strict CP1252 stdout environment and a Unicode task identifier.
+- Scope: checker output, checker test, checker CLI contract, and linked Baseline/Task/traceability/impact/manifest records. No workflow YAML, CI job, required command, timeout, coverage, application code, API/database, or external project changes.
+- Delivery: checker and manifest remain protected. Present the exact local diff before running the existing commit/committed gates and publishing.
+- Local validation: focused CP1252 regression, TEST (292 / 179.79s), COMPILE and GUIDANCE-COMPILE pass. Manifest, task-gate and change-scope pass. Independent semantic review is complete.
+
 ## Plan Mode in Spec interviews · 1.19.0
 
 The implementation follows the confirmed [Spec r1](plan-mode-spec.md) and independently reviewed [Plan r2](plan-mode-plan.md). The project and its installer template use the same guidance. The authoritative interview reference covers both host-mode paths, saving outcomes, recovery and the existing approval boundaries.

@@ -33,6 +33,7 @@ The checker TEST contract treats any skip summary as partial. Platform-only alia
 - Input: project root, manifest path, mode, task ID, and optional base or commit reference.
 - Modes: `discovery`, `baseline`, `change`, `handoff`, `commit`, `committed`.
 - Output: JSON containing `tool_version`, `mode`, `required_checks_satisfied`, `checks`, `summary`, `changed_paths`, `errors`, and nullable `verified_tree`/`verification_head`.
+- Console output escapes non-ASCII JSON characters so the summary remains printable under restricted Windows console encodings. The optional report file remains UTF-8 with its original Unicode text; both outputs represent the same JSON data.
 - `tool_version` is read from the repository-root `VERSION` file beside the checker package.
 - Exit codes: `0` required checks passed; `1` a declared check or validation requirement failed (including an output limit); `2` malformed configuration, unavailable environment, or unsupported capability before a check can run.
 - Safety: no shell command composition; declared checks are opt-in through `--run-checks`; command arguments containing NUL are rejected before process creation.

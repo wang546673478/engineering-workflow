@@ -119,7 +119,7 @@ Agent负责源码和字段语义核验，用户审核具体版本、调查范围
 
 Agent 应简短告知本轮更新位置和剩余待定项；保存失败时如实说明。检查器只核验已声明的机械证据，没有会话消息输入，无法发现完全未落盘的需求或替代用户判断。
 
-宿主已将当前会话置于 Plan Mode 时，可用它讨论 Spec 的目标、取舍和验收条件。其他模式沿用既有访谈。1.19.0 的实施、验证及 GitHub 发布进度见 [TASK-PM-01](planning/plan-mode-task.md)。1.18.0 的委派机制与验证记录见 [TASK-RA-01](planning/agent-delegation-task.md)。
+宿主已将当前会话置于 Plan Mode 时，可用它讨论 Spec 的目标、取舍和验收条件。其他模式沿用既有访谈。1.19.0 Plan Mode 指导实施记录见 [TASK-PM-01](planning/plan-mode-task.md)，当前 Windows Actions 检查器输出修正与验证状态见 [TASK-WIN-OUTPUT-01](planning/windows-ci-output-task.md)。1.18.0 的委派机制与验证记录见 [TASK-RA-01](planning/agent-delegation-task.md)。
 
 ## 版本与 CHANGELOG
 

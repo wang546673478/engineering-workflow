@@ -3,6 +3,7 @@
 | Requirement / acceptance | Plan | Implementation and evidence |
 | --- | --- | --- |
 | [REQ-PM-01 / AT-PM-01](plan-mode-spec.md) | [PL-PM-00–05](plan-mode-plan.md) | [TASK-PM-01 r6](plan-mode-task.md) links the authorized local implementation, scenario review, verification and GitHub delivery. |
+| REQ-WIN-OUTPUT-01 / AT-WIN-OUTPUT-01 | WIN-01..04 | [TASK-WIN-OUTPUT-01 r2](windows-ci-output-task.md) records the confirmed Windows stdout encoding defect and passing regression/change checks; exact protected-diff review remains. |
 
 # Spec 确认后的 Plan / Task 子智能体编写与复核候选 / 2026-11-29
 

@@ -2,9 +2,9 @@
   "schema_version": 1,
   "workflow": {
     "active_baseline": "BASELINE",
-    "active_spec": "PLAN_MODE_SPEC",
-    "active_plan": "PLAN_MODE_PLAN",
-    "active_task": "TASK-PM-01",
+    "active_spec": null,
+    "active_plan": null,
+    "active_task": "TASK-WIN-OUTPUT-01",
     "policy_version": "delta-v1"
   },
   "environment": {
@@ -602,6 +602,12 @@
     {
       "id": "PLAN_MODE_TASK",
       "path": "planning/plan-mode-task.md",
+      "kind": "task",
+      "required": true
+    },
+    {
+      "id": "WIN_OUTPUT_TASK",
+      "path": "planning/windows-ci-output-task.md",
       "kind": "task",
       "required": true
     }
@@ -1355,6 +1361,11 @@
     {
       "id": "REQ-PM-01",
       "document": "PLAN_MODE_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-WIN-OUTPUT-01",
+      "document": "WIN_OUTPUT_TASK",
       "index": "TRACE"
     }
   ],
@@ -2133,6 +2144,11 @@
     {
       "id": "AT-PM-01",
       "document": "PLAN_MODE_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-WIN-OUTPUT-01",
+      "document": "WIN_OUTPUT_TASK",
       "index": "TRACE"
     }
   ],
@@ -8293,7 +8309,7 @@
         "governance"
       ],
       "depends_on": [],
-      "status": "in_progress",
+      "status": "complete",
       "impact_document": "PLAN_MODE_TASK",
       "required_checks": [
         "TEST",
@@ -8311,7 +8327,7 @@
         "plan_revision": "Plan Mode discussion Plan r2, independently reviewed"
       },
       "requirement_state": "The user confirmed REQ-PM-01 and AT-PM-01 for Spec r1 on 2026-11-30.",
-      "implementation_status": "1.19.0 guidance and tests implemented locally. See the Task for verification and the protected GitHub publication steps.",
+      "implementation_status": "Complete. 1.19.0 guidance and tests passed local required checks, protected commit/committed gates and independent review, then were published to origin/main as c123fe32220e1b37f3e720286e1b55bfacd5597b.",
       "implementation_authorization": {
         "status": "approved",
         "evidence": "planning/plan-mode-task.md#实施与发布授权",
@@ -8434,6 +8450,113 @@
             "PLAN_MODE_TASK",
             "TRACE",
             "IMPACT"
+          ]
+        }
+      }
+    },
+    {
+      "id": "TASK-WIN-OUTPUT-01",
+      "batch_id": "TASK-WIN-OUTPUT-01-BATCH-01",
+      "scale": "minor",
+      "requirement_ids": [
+        "REQ-WIN-OUTPUT-01"
+      ],
+      "acceptance_ids": [
+        "AT-WIN-OUTPUT-01"
+      ],
+      "module_ids": [
+        "checker",
+        "tests",
+        "instructions",
+        "governance"
+      ],
+      "depends_on": [
+        "TASK-PM-01"
+      ],
+      "status": "in_progress",
+      "impact_document": "WIN_OUTPUT_TASK",
+      "required_checks": [
+        "TEST",
+        "COMPILE",
+        "GUIDANCE-COMPILE"
+      ],
+      "approval_required": false,
+      "requirement_state": "The user's 2026-11-30 Windows Actions failure report is the issue input. The exact report and runner log confirm the console-output encoding cause.",
+      "implementation_status": "Root cause confirmed; local correction, CP1252 regression and full required change checks pass. Independent review passed; protected commit/push awaits user review of the exact correction diff and the existing commit/committed gates.",
+      "artifact_links": {
+        "baseline": "BASELINE",
+        "task": "WIN_OUTPUT_TASK",
+        "traceability": "TRACE"
+      },
+      "artifact_revisions": {
+        "baseline": "Published 1.19.0 commit c123fe32220e1b37f3e720286e1b55bfacd5597b",
+        "task": "TASK-WIN-OUTPUT-01 r2"
+      },
+      "skill_review": {
+        "catalog_source": "Current session Skills catalog",
+        "checked_at": "2026-11-30 Asia/Shanghai",
+        "scope": "Narrow Windows checker console-encoding correction and regression test. No workflow, CI, command, timeout, or coverage changes.",
+        "candidates": [
+          {
+            "id": "engineering-workflow",
+            "source": "Repository SKILL.md and references/checker.md / implementation-workflow.md",
+            "version_or_release_date": "1.19.0",
+            "decision": "adopted",
+            "reason": "Defines defect evidence, task impact, unchanged checks and protected-tree verification.",
+            "evidence": [
+              "SKILL.md",
+              "references/checker.md",
+              "references/implementation-workflow.md"
+            ]
+          }
+        ]
+      },
+      "documentation_impact": {
+        "checker-output": {
+          "when_paths": [
+            "scripts/check_project.py"
+          ],
+          "document_ids": [
+            "IMPACT"
+          ]
+        },
+        "checker-tests": {
+          "when_paths": [
+            "scripts/tests"
+          ],
+          "document_ids": [
+            "IMPACT",
+            "WIN_OUTPUT_TASK"
+          ]
+        },
+        "checker-contract": {
+          "when_paths": [
+            "docs/contracts.md"
+          ],
+          "document_ids": [
+            "IMPACT",
+            "WIN_OUTPUT_TASK"
+          ]
+        },
+        "status-link": {
+          "when_paths": [
+            "README.md"
+          ],
+          "document_ids": [
+            "IMPACT",
+            "WIN_OUTPUT_TASK"
+          ]
+        },
+        "governance": {
+          "when_paths": [
+            "engineering-manifest.json",
+            "planning"
+          ],
+          "document_ids": [
+            "BASELINE",
+            "IMPACT",
+            "TRACE",
+            "WIN_OUTPUT_TASK"
           ]
         }
       }

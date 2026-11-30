@@ -85,6 +85,35 @@ class CheckerTests(unittest.TestCase):
         self.assertEqual(proc.returncode,0, result)
         self.assertTrue(result["required_checks_satisfied"])
         self.assertNotIn("ok", json.dumps(result))
+
+    def test_unicode_report_prints_to_cp1252_stdout_and_report_stays_utf8(self):
+        approval_path = "docs/批准记录.md"
+        (self.root / approval_path).write_text("approved", encoding="utf-8")
+        self.manifest["tasks"][0]["approval"]["evidence"] = approval_path
+        self.manifest["workflow"] = {"active_task": "TASK-1"}
+        self.write()
+        report_path = self.root / "report.json"
+        environment = dict(os.environ, PYTHONIOENCODING="cp1252")
+        command = [
+            sys.executable,
+            str(SCRIPTS / "check_project.py"),
+            "--root", str(self.root),
+            "--manifest", "manifest.json",
+            "--task", "TASK-1",
+            "--mode", "baseline",
+            "--run-checks",
+            "--report", "report.json",
+        ]
+
+        proc = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              text=True, encoding="ascii", env=environment)
+
+        self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
+        stdout_report = json.loads(proc.stdout)
+        file_report = json.loads(report_path.read_text(encoding="utf-8"))
+        self.assertTrue(stdout_report["required_checks_satisfied"])
+        self.assertEqual(stdout_report, file_report)
+        self.assertIn(approval_path, report_path.read_text(encoding="utf-8"))
     def test_manifest_active_task_is_used_when_cli_task_is_omitted(self):
         self.manifest["workflow"] = {"active_task": "TASK-1"}
         proc,result=self.cli("--mode","handoff","--run-checks")

@@ -2344,7 +2344,7 @@ def main(argv=None):
             report["verified_tree"] = None
             report["verification_head"] = None
             report["summary"] = "required checks not satisfied"
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    print(json.dumps(report, ensure_ascii=True, indent=2))
     if cancelled_exit is not None:
         return cancelled_exit
     if report["required_checks_satisfied"]:

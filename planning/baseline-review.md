@@ -4,6 +4,10 @@ The 1.19.0 guidance uses the mode reported by the host. An active Plan Mode supp
 
 The observed session was in Default mode on the published 1.18.0 base `cd6c37c31dcef3a6aa447e69b15094990dac24be`. Verification of the Plan Mode branch uses a labeled scenario. Existing application data, API and database views are outside this guidance change.
 
+# Current Windows Actions checker output finding / 2026-11-30
+
+GitHub Actions run `46345494863` failed on both attempts of `reviewed (windows-latest)` after the checker wrote its report. The checker then raised `UnicodeEncodeError` while printing JSON containing the Chinese approval evidence path through CP1252 stdout. The uploaded report confirms control-plane, committed-scope, TEST, COMPILE and GUIDANCE-COMPILE were pass. The diagnostic assertion failed because TEST was not the lone failed check, so the diagnostic unittest did not run. ASCII-escaped console JSON parses to the same values and prints under CP1252; the regression verifies that the separate UTF-8 artifact preserves the Unicode path. The local correction and all required change checks pass. The exact protected diff is pending user review before commit/committed gates; no application/API/database or CI workflow facts change.
+
 # Current baseline layout finding / 2026-10-30
 
 The generic skill has one Global Baseline with five default linked factual views: Global Baseline, Module Map, Frontend/Backend Contract, Database Dictionary, and Business Flow. The initializer registers these views but does not create or populate their Markdown. The current rules preserve superseded conclusions but do not define separate current/history files. The Liantong frontend and database examples therefore expose a guidance/layout gap: current facts, historical corrections, target design, and evidence are mixed in long documents.
