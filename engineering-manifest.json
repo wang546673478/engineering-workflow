@@ -8482,7 +8482,8 @@
       ],
       "approval_required": false,
       "requirement_state": "The user's 2026-11-30 Windows Actions failure report is the issue input. The exact report and runner log confirm the console-output encoding cause.",
-      "implementation_status": "Root cause confirmed; local correction, CP1252 regression and full required change checks pass. Independent review passed; protected commit/push awaits user review of the exact correction diff and the existing commit/committed gates.",
+      "status": "complete",
+      "implementation_status": "Correction, regression, local required checks, independent review and protected commit/committed gates passed. Commit 86cf61a0365bb710eec138d8ac1c469f587401b8 is verified on origin/main; GitHub Actions run 46374529552 and Windows reviewed job passed.",
       "artifact_links": {
         "baseline": "BASELINE",
         "task": "WIN_OUTPUT_TASK",
@@ -8490,7 +8491,7 @@
       },
       "artifact_revisions": {
         "baseline": "Published 1.19.0 commit c123fe32220e1b37f3e720286e1b55bfacd5597b",
-        "task": "TASK-WIN-OUTPUT-01 r2"
+        "task": "TASK-WIN-OUTPUT-01 r4 (implementation, publication and hosted checks complete; final receipt update pending exact-tree gates)"
       },
       "skill_review": {
         "catalog_source": "Current session Skills catalog",

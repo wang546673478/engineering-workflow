@@ -1,4 +1,4 @@
-# TASK-WIN-OUTPUT-01 · Windows checker console encoding · Task r2
+# TASK-WIN-OUTPUT-01 · Windows checker console encoding · Task r4
 
 ## Current state
 
@@ -37,4 +37,15 @@ The report writer explicitly uses UTF-8, but the final CLI output calls `print(j
 
 Root cause confirmed from the uploaded Windows artifact and runner log. The regression first failed with the reproduced CP1252 `UnicodeEncodeError`; after the console-only ASCII-escaping correction, it passed and confirmed UTF-8 report contents remain unchanged.
 
-The full local change entry passed: TEST 292 / 179.79 seconds, COMPILE 0.34 seconds, GUIDANCE-COMPILE 0.32 seconds, manifest, task-gate and change-scope all pass. The correction is ready for exact-diff review. Protected publication awaits that review and the existing commit/committed gates.
+The full local change entry passed: TEST 292 / 179.79 seconds, COMPILE 0.34 seconds, GUIDANCE-COMPILE 0.32 seconds, manifest, task-gate and change-scope all pass. The independent review found no blockers. The exact protected diff was approved by the user; commit and committed gates and GitHub publication are now complete.
+
+## Publication receipt
+
+- Approved correction patch: `work/windows-output-protected.patch`, SHA-256 `E6CD54FC179C56B8A85F52D1915FCBE99AD152DDDA1A035529714598AB5E9A01`.
+- Commit gate passed for tree `4f9ed8fcabcb47945772cb2b26cc7b5fe111b903`; TEST 208.18 seconds, COMPILE 0.42 seconds, GUIDANCE-COMPILE 0.59 seconds; control-plane passed.
+- Commit `86cf61a0365bb710eec138d8ac1c469f587401b8`, tree `4f9ed8fcabcb47945772cb2b26cc7b5fe111b903`, parent `c123fe32220e1b37f3e720286e1b55bfacd5597b`.
+- Committed gate passed on the same tree and commit; TEST 188.87 seconds, COMPILE 0.34 seconds, GUIDANCE-COMPILE 0.33 seconds; control-plane and committed-scope passed.
+- The commit was pushed by normal fast-forward to the authorized GitHub `main`. Remote `main` resolved to `86cf61a0365bb710eec138d8ac1c469f587401b8`. Local branch is clean and tracks `origin/main`.
+- GitHub Actions run `46374529552` for this commit completed successfully. Both `reviewed (ubuntu-latest)` and `reviewed (windows-latest)` passed, along with the aggregate `quality` job.
+- Delivery receipt: `work/windows-output-delivery.json`.
+- Final Task/manifest/Baseline receipt-only update follows the successful hosted run. This later tracked tree must pass its own applicable exact-tree gate; the code commit's passing report remains bound to commit `86cf61a0365bb710eec138d8ac1c469f587401b8`.

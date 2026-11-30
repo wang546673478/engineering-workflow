@@ -7,8 +7,8 @@ Task: [TASK-WIN-OUTPUT-01](windows-ci-output-task.md). Affected checker: `script
 - Finding: all required checks passed and the UTF-8 report was written. Final CLI printing failed because the Windows Actions `cp1252` stdout could not encode the Chinese approval-evidence path. The diagnostic assertion then failed its precondition that TEST alone failed, so unittest did not start in that hosted run.
 - Correction: use ASCII-escaped JSON only for the console summary. Leave the UTF-8 report writer unchanged. Add a public-CLI regression using a strict CP1252 stdout environment and a Unicode task identifier.
 - Scope: checker output, checker test, checker CLI contract, and linked Baseline/Task/traceability/impact/manifest records. No workflow YAML, CI job, required command, timeout, coverage, application code, API/database, or external project changes.
-- Delivery: checker and manifest remain protected. Present the exact local diff before running the existing commit/committed gates and publishing.
-- Local validation: focused CP1252 regression, TEST (292 / 179.79s), COMPILE and GUIDANCE-COMPILE pass. Manifest, task-gate and change-scope pass. Independent semantic review is complete.
+- Delivery: the user approved the exact protected diff. Commit/committed gates passed, commit `86cf61a0365bb710eec138d8ac1c469f587401b8` was pushed to GitHub `main`, and Actions run `46374529552` passed on Ubuntu and Windows. A final tracked receipt update is being checked on its own tree.
+- Local validation: focused CP1252 regression, TEST (292 / 179.79s), COMPILE and GUIDANCE-COMPILE pass. Manifest, task-gate, change-scope and independent semantic review pass.
 
 ## Plan Mode in Spec interviews · 1.19.0
 
