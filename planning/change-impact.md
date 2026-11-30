@@ -1,5 +1,11 @@
 # Current Impact Analysis Entry
 
+## Plan Mode in Spec interviews · 1.19.0
+
+The implementation follows the confirmed [Spec r1](plan-mode-spec.md) and independently reviewed [Plan r2](plan-mode-plan.md). The project and its installer template use the same guidance. The authoritative interview reference covers both host-mode paths, saving outcomes, recovery and the existing approval boundaries.
+
+The change touches workflow instructions, their adoption template, a guidance contract test, version metadata and governance records. The test uses the existing TEST command. The checker, check definitions, control-plane protection, API, database and CI have no changes in this batch. The user authorized implementation and upload of the result. [Task and publication status](plan-mode-task.md)
+
 ## Proposed baseline layout impact / 2026-10-30
 
 Task: [TASK-BASELINE-LAYOUT-01](baseline-layout-task.md); Assessment/Spec/Plan: [Assessment](baseline-layout-assessment.md) / [Spec r1](baseline-layout-spec.md) / [Plan r1](baseline-layout-plan.md).

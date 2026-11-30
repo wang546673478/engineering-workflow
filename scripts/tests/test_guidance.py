@@ -29,6 +29,22 @@ class GuidanceTests(unittest.TestCase):
         self.assertIn("Environment contract and startup diagnostics", implementation)
         self.assertIn("Reports are never portable across worktrees", implementation)
 
+        self.assertIn("宿主提供 Plan Mode 且当前会话已处于该模式", skill)
+        heading = "## Plan Mode as a discussion aid"
+        self.assertIn(heading, requirements)
+        discussion = requirements.split(heading, 1)[1].split("\n#", 1)[0]
+        for clause in (
+            "only when the host provides it and the current session is already in that mode",
+            "when Plan Mode is unsupported or inactive, continue this requirements interview",
+            "current-system facts in Baseline",
+            "requirements and acceptance in Spec",
+            "technical decisions in Plan",
+            "question state, progress and next steps in Task",
+            "does not count as user review, Spec confirmation, implementation authorization or independent review",
+        ):
+            with self.subTest(clause=clause):
+                self.assertIn(clause, discussion)
+
     def test_defect_guidance_defaults_to_cause_correction_or_tracks_mitigation(self):
         root = SCRIPTS.parent
         skill = (root / "SKILL.md").read_text(encoding="utf-8")

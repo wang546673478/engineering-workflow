@@ -2,9 +2,9 @@
   "schema_version": 1,
   "workflow": {
     "active_baseline": "BASELINE",
-    "active_spec": "RA_SPEC",
-    "active_plan": "RA_PLAN",
-    "active_task": "TASK-RA-01",
+    "active_spec": "PLAN_MODE_SPEC",
+    "active_plan": "PLAN_MODE_PLAN",
+    "active_task": "TASK-PM-01",
     "policy_version": "delta-v1"
   },
   "environment": {
@@ -585,6 +585,24 @@
       "id": "RA_TRACE",
       "path": "planning/review-allocation.md",
       "kind": "traceability",
+      "required": true
+    },
+    {
+      "id": "PLAN_MODE_SPEC",
+      "path": "planning/plan-mode-spec.md",
+      "kind": "spec",
+      "required": true
+    },
+    {
+      "id": "PLAN_MODE_PLAN",
+      "path": "planning/plan-mode-plan.md",
+      "kind": "plan",
+      "required": true
+    },
+    {
+      "id": "PLAN_MODE_TASK",
+      "path": "planning/plan-mode-task.md",
+      "kind": "task",
       "required": true
     }
   ],
@@ -1333,6 +1351,11 @@
       "id": "REQ-RA-04",
       "document": "RA_SPEC",
       "index": "RA_TRACE"
+    },
+    {
+      "id": "REQ-PM-01",
+      "document": "PLAN_MODE_SPEC",
+      "index": "TRACE"
     }
   ],
   "acceptance": [
@@ -2106,6 +2129,11 @@
       "id": "AT-RA-04",
       "document": "RA_SPEC",
       "index": "RA_TRACE"
+    },
+    {
+      "id": "AT-PM-01",
+      "document": "PLAN_MODE_SPEC",
+      "index": "TRACE"
     }
   ],
   "modules": [
@@ -8248,6 +8276,167 @@
           ]
         }
       }
+    },
+    {
+      "id": "TASK-PM-01",
+      "batch_id": "TASK-PM-01-BATCH-01",
+      "scale": "feature",
+      "requirement_ids": [
+        "REQ-PM-01"
+      ],
+      "acceptance_ids": [
+        "AT-PM-01"
+      ],
+      "module_ids": [
+        "instructions",
+        "tests",
+        "governance"
+      ],
+      "depends_on": [],
+      "status": "in_progress",
+      "impact_document": "PLAN_MODE_TASK",
+      "required_checks": [
+        "TEST",
+        "COMPILE",
+        "GUIDANCE-COMPILE"
+      ],
+      "approval_required": true,
+      "approval": {
+        "status": "approved",
+        "evidence": "planning/plan-mode-task.md",
+        "user_statement": "按 Spec r1 实施,然后上传GitHub",
+        "approved_at": "2026-11-30",
+        "scope": "Implement confirmed Plan Mode discussion Spec r1 REQ-PM-01 / AT-PM-01 according to independently reviewed Plan r2, update this skill's guidance, adoption clauses/templates, existing guidance contract test, and 1.19.0 metadata/changelog; publish the completed candidate to the verified GitHub origin/main after the repository's exact-diff review and commit/committed gates. No tag, Release, deployment, checker/CI/protection change, or external project modification.",
+        "task_id": "TASK-PM-01",
+        "plan_revision": "Plan Mode discussion Plan r2, independently reviewed"
+      },
+      "requirement_state": "The user confirmed REQ-PM-01 and AT-PM-01 for Spec r1 on 2026-11-30.",
+      "implementation_status": "1.19.0 guidance and tests implemented locally. See the Task for verification and the protected GitHub publication steps.",
+      "implementation_authorization": {
+        "status": "approved",
+        "evidence": "planning/plan-mode-task.md#实施与发布授权",
+        "user_statement": "按 Spec r1 实施,然后上传GitHub",
+        "authorized_at": "2026-11-30 Asia/Shanghai",
+        "spec_revision": "Plan Mode discussion Spec r1",
+        "plan_revision": "Plan Mode discussion Plan r2, independently reviewed",
+        "scope": "Implement REQ-PM-01 / AT-PM-01 in this repository's workflow guidance and publish to origin/main after existing protected-path gates."
+      },
+      "publication_authorization": {
+        "status": "approved",
+        "evidence": "planning/plan-mode-task.md#实施与发布授权",
+        "user_statement": "按 Spec r1 实施,然后上传GitHub",
+        "authorized_at": "2026-11-30 Asia/Shanghai",
+        "scope": "Publish the completed Plan Mode guidance update to the verified GitHub origin/main by normal fast-forward after exact protected-diff review and existing commit/committed gates. No force-push, tag, Release, deployment, or external project change.",
+        "target": {
+          "remote": "origin",
+          "url": "https://github.com/wang546673478/engineering-workflow.git",
+          "branch": "main",
+          "basis": "Current local branch main tracks origin/main at task-start HEAD cd6c37c31dcef3a6aa447e69b15094990dac24be; refetch and verify immediately before publication."
+        }
+      },
+      "artifact_links": {
+        "baseline": "BASELINE",
+        "spec": "PLAN_MODE_SPEC",
+        "plan": "PLAN_MODE_PLAN",
+        "task": "PLAN_MODE_TASK",
+        "traceability": "TRACE"
+      },
+      "artifact_revisions": {
+        "baseline": "Local main HEAD cd6c37c31dcef3a6aa447e69b15094990dac24be",
+        "spec": "Plan Mode discussion Spec r1, confirmed 2026-11-30",
+        "plan": "Plan Mode discussion Plan r2, independently reviewed",
+        "task": "TASK-PM-01 r6 (implementation and publication authorization; design remains independently reviewed r4)"
+      },
+      "skill_review": {
+        "catalog_source": "Current session Skills catalog",
+        "checked_at": "2026-11-30 Asia/Shanghai",
+        "scope": "Host Plan Mode capability, confirmed Spec discussion, implementation of reviewed Plan r2, validation and user-authorized GitHub origin/main publication.",
+        "candidates": [
+          {
+            "id": "engineering-workflow",
+            "source": "SKILL.md and linked requirements-interview / baseline-linked-artifacts references",
+            "version_or_release_date": "1.18.0",
+            "decision": "adopted",
+            "reason": "Defines the project's authority, discussion-record and Spec/Plan/Task contracts.",
+            "evidence": [
+              "SKILL.md",
+              "references/requirements-interview.md",
+              "references/baseline-linked-artifacts.md"
+            ]
+          },
+          {
+            "id": "openai-docs",
+            "source": "Codex skills directory: .system/openai-docs/SKILL.md and current session mode/tool context",
+            "version_or_release_date": "not provided",
+            "decision": "adopted",
+            "reason": "Used to check Codex host behavior; the current session exposes no mode-switch tool.",
+            "evidence": [
+              "planning/plan-mode-task.md",
+              "Current session mode and tool context"
+            ]
+          },
+          {
+            "id": "skill-creator",
+            "source": "Codex skills directory: .system/skill-creator/SKILL.md",
+            "version_or_release_date": "not provided",
+            "decision": "adopted",
+            "reason": "Guidance editing and skill structure validation for the authorized batch.",
+            "evidence": [
+              "planning/plan-mode-task.md"
+            ]
+          },
+          {
+            "id": "tdd",
+            "source": "Shared skills directory: tdd/SKILL.md",
+            "version_or_release_date": "not provided",
+            "decision": "not-adopted",
+            "reason": "The proposal adds bounded guidance contract assertions to an existing test and does not introduce runtime behavior requiring a TDD workflow.",
+            "evidence": [
+              "scripts/tests/test_guidance.py"
+            ]
+          }
+        ]
+      },
+      "documentation_impact": {
+        "spec-discussion": {
+          "when_paths": [
+            "planning/plan-mode-spec.md",
+            "planning/plan-mode-plan.md",
+            "planning/plan-mode-task.md",
+            "engineering-manifest.json",
+            "planning/traceability.md",
+            "planning/change-impact.md",
+            "planning/baseline-review.md"
+          ],
+          "document_ids": [
+            "PLAN_MODE_SPEC",
+            "PLAN_MODE_PLAN",
+            "PLAN_MODE_TASK",
+            "TRACE",
+            "IMPACT"
+          ]
+        },
+        "workflow-guidance": {
+          "when_paths": [
+            "SKILL.md",
+            "references/requirements-interview.md",
+            "references/project-agents-clauses.md",
+            "assets/templates/AGENTS.engineering.md",
+            "AGENTS.md",
+            "scripts/tests/test_guidance.py",
+            "README.md",
+            "VERSION",
+            "agents/openai.yaml",
+            "CHANGELOG.md"
+          ],
+          "document_ids": [
+            "BASELINE",
+            "PLAN_MODE_TASK",
+            "TRACE",
+            "IMPACT"
+          ]
+        }
+      }
     }
   ],
   "control_plane": {
@@ -8277,8 +8466,8 @@
       "CONTRACT",
       "FLOW"
     ],
-    "source_revision": "historical application-fact baseline 72c75f9b37b7669619d7dceca821de5ba90c3024; current published guidance revision 9b6a9c02d99fc74b02ab5f65f9bf1e5a5033f072 (1.17.0, executable application code unchanged)",
-    "scope": "BASELINE-ISSUE23-02 plus Issue24 and the approved 1.12.0 workflow-efficiency guidance. The 1.12.0 task records separate full gates for content, committed content and a later publication-receipt tree. The source guidance required final convergence but did not explain candidate-tree freeze or post-gate receipt storage. This correction adds exact commit/tree binding and a policy-aware receipt path while preserving all prior approval, command, timeout, coverage, checker and CI requirements. The current 1.18.0 documentation-only delegation update changes no Liantong files, application code, API/database contract, checker behavior or CI."
+    "source_revision": "historical application-fact baseline 72c75f9b37b7669619d7dceca821de5ba90c3024; guidance 1.19.0 candidate based on published 1.18.0 cd6c37c31dcef3a6aa447e69b15094990dac24be",
+    "scope": "BASELINE-ISSUE23-02 plus Issue24 and the approved 1.12.0 workflow-efficiency guidance. The 1.12.0 task records separate full gates for content, committed content and a later publication-receipt tree. The source guidance required final convergence but did not explain candidate-tree freeze or post-gate receipt storage. This correction adds exact commit/tree binding and a policy-aware receipt path while preserving all prior approval, command, timeout, coverage, checker and CI requirements. The 1.18.0 delegation rules and 1.19.0 Plan Mode interview guidance are described in the Baseline and their linked Tasks."
   },
   "exclude_paths": [
     ".git",

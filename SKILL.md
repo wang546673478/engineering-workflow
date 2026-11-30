@@ -2,7 +2,7 @@
 name: engineering-workflow
 description: Guide software features, module changes and defect investigation, including cause-directed fixes, follow-up decisions, project takeover, implementation and documentation. Use when behavior, permissions, billing or data relationships may change; continue an adopted project's active workflow without another skill mention.
 metadata:
-  version: 1.18.0
+  version: 1.19.0
 ---
 
 # 代码工程工作流
@@ -90,7 +90,7 @@ Global Baseline、Spec、Technical Plan 和 Task 是一组有版本边界的联�
 2. **先检查可用 skills。** 每个任务开始时读取宿主提供的可用 skill 清单（例如会话 Skills catalog、插件/工具注册表或项目规定的清单），按任务目标筛选候选，阅读候选的 `SKILL.md` 及其适用的引用资料。把候选的名称/标识、来源路径或 URI、可见版本或发布日期、检查时间、采用或不采用的决定和理由写入 Task 的 `skill_review`；没有适用候选、清单不可用或 skill 不可读取时也要记录范围和证据。技能清单变化或任务范围变化时重新检查。
 3. **按规模进入。** 先判断上述接管阶段是否适用，再进入新项目与重大功能的完整访谈和规划；小修复按既定需求进行影响分析；跨层修改追踪全链，但不重开已解决的访谈。缺陷先复现并定位；已确认原因时，默认实施消除该原因的最小完整修复。只有恢复或强制诊断出的不变量的 guard 才算修复；仅隐藏症状的兜底须在明确延期根因修复时标为缓解，并按[原任务中的缺陷证据](references/implementation-workflow.md#defect-evidence-within-the-existing-task)连接原因、保持行为与前后验证，不新增固定表单或诊断批准。中断后继续记录的阶段。
 4. **每次只问一个问题。** 只问源码和资料无法回答的产品决策，根据最新回答追问。把“95%”落实为目标、用户、范围、规则、数据关系、失败行为、约束和验收清楚，无高影响未决问题；不声称测得理解概率。
-5. **规划先于编码。** 形成或更新联动的 Baseline、Spec、Plan、Task。符合[按 Spec 授权实施](#按-spec-授权实施)条件时，按该路径在独立复核通过后编码。其他新项目与重大功能由用户确认完整方案后编码。明确要求实施已展示的完整方案即为批准。首次接管缺文档项目的全局基线须在深入功能访谈前完成并经用户审阅确认。实际模式与模型由宿主控制，本技能不能切换 Plan Mode。
+5. **规划先于编码。** 形成或更新联动的 Baseline、Spec、Plan、Task。宿主提供 Plan Mode 且当前会话已处于该模式时，可用它辅助 Spec 需求讨论；Default 模式或宿主不支持/未启用时继续既有访谈。实际模式与模型由宿主控制，本技能不能启用或切换 Plan Mode。Plan Mode 不替代权威记录、用户审核、Spec 确认、实施授权或独立复核。符合[按 Spec 授权实施](#按-spec-授权实施)条件时，按该路径在独立复核通过后编码。其他新项目与重大功能由用户确认完整方案后编码。明确要求实施已展示的完整方案即为批准。首次接管缺文档项目的全局基线须在深入功能访谈前完成并经用户审阅确认。
 6. **改前分析。** 追踪页面/客户端操作 → 接口契约 → 后端权限与业务处理 → 数据库/缓存/事件 → 消费者及页面更新。检索现有能力，明确负责模块和读写权威，再决定扩展或替换。记录权限、表字段、迁移、兼容、恢复、测试和文档影响。
 7. **实现并验证。** 保持职责集中、依赖方向清楚，避免重复状态与业务规则，接口抽象须解决真实问题。替换实现时登记旧入口退役。规划 Task 时按其实际影响确定适用检查集，并保留项目明确要求每个 Task 都运行的检查；交付时完整运行该集合，失败后不得删减。稳定后收敛本批改动并冻结待验证树；验证报告绑定精确提交/树，后续跟踪文件变更仍按项目规则验证。细则见[实施流程](references/implementation-workflow.md#feedback-verification-and-progress)。
 

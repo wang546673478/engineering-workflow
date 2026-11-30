@@ -1,3 +1,9 @@
+# Plan Mode in Spec interviews · 1.19.0
+
+The 1.19.0 guidance uses the mode reported by the host. An active Plan Mode supports goal clarification, option comparison and open questions. Default, inactive or unsupported sessions use the existing interview. If a host restricts writing, the agent identifies unsaved outcomes and reconciles them with the authoritative records when writes resume. [Requirements interview](../references/requirements-interview.md) · [Implementation and evidence](plan-mode-task.md)
+
+The observed session was in Default mode on the published 1.18.0 base `cd6c37c31dcef3a6aa447e69b15094990dac24be`. Verification of the Plan Mode branch uses a labeled scenario. Existing application data, API and database views are outside this guidance change.
+
 # Current baseline layout finding / 2026-10-30
 
 The generic skill has one Global Baseline with five default linked factual views: Global Baseline, Module Map, Frontend/Backend Contract, Database Dictionary, and Business Flow. The initializer registers these views but does not create or populate their Markdown. The current rules preserve superseded conclusions but do not define separate current/history files. The Liantong frontend and database examples therefore expose a guidance/layout gap: current facts, historical corrections, target design, and evidence are mixed in long documents.

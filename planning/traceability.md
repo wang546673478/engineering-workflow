@@ -1,6 +1,12 @@
+# Plan Mode in Spec interviews · 1.19.0
+
+| Requirement / acceptance | Plan | Implementation and evidence |
+| --- | --- | --- |
+| [REQ-PM-01 / AT-PM-01](plan-mode-spec.md) | [PL-PM-00–05](plan-mode-plan.md) | [TASK-PM-01 r6](plan-mode-task.md) links the authorized local implementation, scenario review, verification and GitHub delivery. |
+
 # Spec 确认后的 Plan / Task 子智能体编写与复核候选 / 2026-11-29
 
-**当前状态**　1.17.0 已于 2026-11-29 发布至 GitHub `main`，提交为 `9b6a9c02d99fc74b02ab5f65f9bf1e5a5033f072`。用户已确认本文件[全流程委派 Spec r5](agent-delegation-spec.md)，并授权按该 Spec 实施 1.18.0 和上传 GitHub。当前执行任务为 [TASK-RA-01](agent-delegation-task.md)，原授权和复核历史保留在下文。
+**历史状态**　1.17.0 已于 2026-11-29 发布至 GitHub `main`，提交为 `9b6a9c02d99fc74b02ab5f65f9bf1e5a5033f072`。用户已确认本文件[全流程委派 Spec r5](agent-delegation-spec.md)，并授权按该 Spec 实施 1.18.0 和上传 GitHub。该批执行记录为 [TASK-RA-01](agent-delegation-task.md)，原授权和复核历史保留在下文。
 
 **用户澄清**　2026-11-29（Asia/Shanghai），用户说「我想的是用户定制好spec后,就派出子智能体进行task/plan的符合编写等工作,期间对照baseline进行处理,直达子智能体复核task/plan没有问题为止」。早期候选把初稿交给主智能体，本次更新按用户澄清调整编写职责。
 

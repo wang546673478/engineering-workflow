@@ -1,3 +1,8 @@
+# 1.19.0 / Unreleased
+
+- Use Plan Mode for Spec discussions when the host has already enabled it for the current session. Other sessions follow the existing requirements interview.
+- Record discussion outcomes in the Baseline, Spec, Plan and Task. When a host restricts writes, identify unsaved decisions and transfer them when writing resumes. User review and implementation authorization follow the project's existing process.
+
 # 1.18.0 / Unreleased
 
 - Require actual subagent delegation for separable work throughout applicable engineering stages, including small fixes, while keeping user decisions and project approvals with their authorized human owners.
