@@ -2,9 +2,9 @@
   "schema_version": 1,
   "workflow": {
     "active_baseline": "BASELINE",
-    "active_spec": null,
-    "active_plan": null,
-    "active_task": "TASK-WIN-OUTPUT-01",
+    "active_spec": "TRACE",
+    "active_plan": "COORD_TASK",
+    "active_task": "TASK-COORD-01",
     "policy_version": "delta-v1"
   },
   "environment": {
@@ -608,6 +608,12 @@
     {
       "id": "WIN_OUTPUT_TASK",
       "path": "planning/windows-ci-output-task.md",
+      "kind": "task",
+      "required": true
+    },
+    {
+      "id": "COORD_TASK",
+      "path": "planning/thread-coordination-task.md",
       "kind": "task",
       "required": true
     }
@@ -1366,6 +1372,26 @@
     {
       "id": "REQ-WIN-OUTPUT-01",
       "document": "WIN_OUTPUT_TASK",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-COORD-01",
+      "document": "TRACE",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-COORD-02",
+      "document": "TRACE",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-COORD-03",
+      "document": "TRACE",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-COORD-04",
+      "document": "TRACE",
       "index": "TRACE"
     }
   ],
@@ -2149,6 +2175,26 @@
     {
       "id": "AT-WIN-OUTPUT-01",
       "document": "WIN_OUTPUT_TASK",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-COORD-01",
+      "document": "TRACE",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-COORD-02",
+      "document": "TRACE",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-COORD-03",
+      "document": "TRACE",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-COORD-04",
+      "document": "TRACE",
       "index": "TRACE"
     }
   ],
@@ -8561,6 +8607,133 @@
           ]
         }
       }
+    },
+    {
+      "id": "TASK-COORD-01",
+      "batch_id": "TASK-COORD-01-BATCH-01",
+      "scale": "feature",
+      "requirement_ids": [
+        "REQ-COORD-01",
+        "REQ-COORD-02",
+        "REQ-COORD-03",
+        "REQ-COORD-04"
+      ],
+      "acceptance_ids": [
+        "AT-COORD-01",
+        "AT-COORD-02",
+        "AT-COORD-03",
+        "AT-COORD-04"
+      ],
+      "module_ids": [
+        "instructions",
+        "governance",
+        "tests"
+      ],
+      "depends_on": [
+        "TASK-WIN-OUTPUT-01"
+      ],
+      "status": "in_progress",
+      "impact_document": "COORD_TASK",
+      "required_checks": [
+        "TEST",
+        "COMPILE",
+        "GUIDANCE-COMPILE"
+      ],
+      "approval_required": true,
+      "approval": {
+        "status": "approved",
+        "evidence": "planning/thread-coordination-task.md",
+        "scope": "Implement the four confirmed coordination requirements, update the local skill and publish to GitHub under the existing project gates."
+      },
+      "artifact_links": {
+        "baseline": "BASELINE",
+        "spec": "TRACE",
+        "plan": "COORD_TASK",
+        "task": "COORD_TASK",
+        "traceability": "TRACE"
+      },
+      "artifact_revisions": {
+        "baseline": "1.19.0 at 1cc75dcb933ada7b9b7efb385cd71ce75adf9007",
+        "spec": "Coordination Spec r1",
+        "plan": "Coordination Plan r2",
+        "task": "Coordination Task design r2"
+      },
+      "skill_review": {
+        "catalog_source": "Current Codex session skills catalog",
+        "checked_at": "2026-12-06 Asia/Shanghai",
+        "scope": "Coordination guidance, capability checks, validation and GitHub delivery",
+        "evidence": "planning/thread-coordination-task.md",
+        "recheck": "Reassessed for implementation, host permissions and local installation on 2026-12-06.",
+        "candidates": [
+          {
+            "id": "engineering-workflow",
+            "source": "SKILL.md",
+            "version_or_release_date": "1.19.0",
+            "decision": "adopted",
+            "reason": "Project implementation records and release gates.",
+            "evidence": [
+              "planning/thread-coordination-task.md"
+            ]
+          },
+          {
+            "id": "skill-creator",
+            "source": "Codex .system/skill-creator/SKILL.md",
+            "version_or_release_date": "not provided",
+            "decision": "adopted",
+            "reason": "Skill guidance and independent scenario validation.",
+            "evidence": [
+              "planning/thread-coordination-task.md"
+            ]
+          },
+          {
+            "id": "openai-docs",
+            "source": "Codex .system/openai-docs/SKILL.md",
+            "version_or_release_date": "not provided",
+            "decision": "adopted",
+            "reason": "Verify documented host capability against current tools.",
+            "evidence": [
+              "planning/thread-coordination-task.md"
+            ]
+          },
+          {
+            "id": "skill-installer",
+            "source": "Codex .system/skill-installer/SKILL.md",
+            "version_or_release_date": "not provided",
+            "decision": "not-adopted",
+            "reason": "The existing user skill directory is already the working Git checkout.",
+            "evidence": [
+              "planning/thread-coordination-task.md"
+            ]
+          }
+        ]
+      },
+      "documentation_impact": {
+        "coordination": {
+          "when_paths": [
+            "SKILL.md",
+            "references/implementation-workflow.md",
+            "references/project-agents-clauses.md",
+            "assets/templates/AGENTS.engineering.md",
+            "AGENTS.md",
+            "README.md",
+            "VERSION",
+            "CHANGELOG.md",
+            "agents/openai.yaml",
+            "scripts/tests/test_guidance.py",
+            "engineering-manifest.json",
+            "planning/thread-coordination-task.md",
+            "planning/traceability.md",
+            "planning/baseline-review.md",
+            "planning/change-impact.md"
+          ],
+          "document_ids": [
+            "COORD_TASK",
+            "TRACE",
+            "BASELINE",
+            "IMPACT"
+          ]
+        }
+      }
     }
   ],
   "control_plane": {
@@ -8590,8 +8763,8 @@
       "CONTRACT",
       "FLOW"
     ],
-    "source_revision": "historical application-fact baseline 72c75f9b37b7669619d7dceca821de5ba90c3024; guidance 1.19.0 candidate based on published 1.18.0 cd6c37c31dcef3a6aa447e69b15094990dac24be",
-    "scope": "BASELINE-ISSUE23-02 plus Issue24 and the approved 1.12.0 workflow-efficiency guidance. The 1.12.0 task records separate full gates for content, committed content and a later publication-receipt tree. The source guidance required final convergence but did not explain candidate-tree freeze or post-gate receipt storage. This correction adds exact commit/tree binding and a policy-aware receipt path while preserving all prior approval, command, timeout, coverage, checker and CI requirements. The 1.18.0 delegation rules and 1.19.0 Plan Mode interview guidance are described in the Baseline and their linked Tasks."
+    "source_revision": "historical application-fact baseline 72c75f9b37b7669619d7dceca821de5ba90c3024; guidance 1.20.0 candidate based on 1.19.0 at 1cc75dcb933ada7b9b7efb385cd71ce75adf9007",
+    "scope": "BASELINE-ISSUE23-02 plus Issue24 and the approved 1.12.0 workflow-efficiency guidance. The 1.12.0 task records separate full gates for content, committed content and a later publication-receipt tree. The source guidance required final convergence but did not explain candidate-tree freeze or post-gate receipt storage. This correction adds exact commit/tree binding and a policy-aware receipt path while preserving all prior approval, command, timeout, coverage, checker and CI requirements. The 1.18.0 delegation rules and 1.19.0 Plan Mode interview guidance are described in the Baseline and their linked Tasks. The 1.20.0 coordination guidance and its verification boundaries are recorded in BASELINE and COORD_TASK."
   },
   "exclude_paths": [
     ".git",

@@ -1,3 +1,8 @@
+# 1.20.0 / Unreleased
+
+- Add opt-in coordination for independent project chats. The current chat proposes a concrete split, checks existing owners before opening new work, and restores each participant’s role from the batch Task.
+- Document authorized worker reports and coordinator recovery of missing or stale reports. Review and integration outcomes refer to the actual delivered revision.
+
 # 1.19.0 / Unreleased
 
 - Use Plan Mode for Spec discussions when the host has already enabled it for the current session. Other sessions follow the existing requirements interview.

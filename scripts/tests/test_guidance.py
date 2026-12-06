@@ -166,6 +166,27 @@ class GuidanceTests(unittest.TestCase):
             self.assertEqual(updated.count(guidance.START), 1)
             self.assertIn("`planning` 或项目已有权威状态文件", updated)
 
+    def test_adoption_installs_a_resolvable_coordination_reference(self):
+        root = SCRIPTS.parent
+        reference = "references/implementation-workflow.md"
+        heading = "Coordinating independent chats"
+        link = f"{reference}#{heading.lower().replace(' ', '-')}"
+        self.assertIn(f"]({link})", (root / "SKILL.md").read_text(encoding="utf-8"))
+        self.assertIn(f"## {heading}", (root / reference).read_text(encoding="utf-8").splitlines())
+
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            self.write_manifest(project)
+            rules = project / "AGENTS.md"
+            rules.write_text(f"Team rules\n\n{guidance.START}\nPrevious guidance\n{guidance.END}\n", encoding="utf-8")
+            command = [sys.executable, str(SCRIPTS / "install_agents_guidance.py"), "--root", tmp]
+            subprocess.run(command, check=True, capture_output=True)
+            upgraded = rules.read_text(encoding="utf-8")
+            self.assertIn("Team rules", upgraded)
+            self.assertEqual(upgraded.count(link), 1)
+            subprocess.run(command, check=True, capture_output=True)
+            self.assertEqual(rules.read_text(encoding="utf-8"), upgraded)
+
     def test_cli_can_update_multiple_agent_files(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

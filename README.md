@@ -1,6 +1,6 @@
 # Engineering Workflow
 
-Version: `1.19.0` · License: [MIT](LICENSE) · Changes: [CHANGELOG.md](CHANGELOG.md)
+Version: `1.20.0` · License: [MIT](LICENSE) · Changes: [CHANGELOG.md](CHANGELOG.md)
 
 一个面向软件工程与持续需求讨论的 Codex skill。它帮助 Agent 从功能变化的讨论开始，维护需求、模块关系、接口契约、业务流程、数据库字典和验证证据。
 
@@ -30,6 +30,8 @@ git clone https://github.com/wang546673478/engineering-workflow.git `
 ```
 
 安装后，使用 `$engineering-workflow` 或让 Codex 根据任务自动选择该 skill。项目已采用流程时，当前任务中的后续短答和需求变更继续沿用该流程，无需每轮再次点名。实际技能选择和项目规则加载由宿主决定；文本指令不保证模型或宿主自动执行。
+
+有几条工作需要独立推进多轮、你还没指定主控时，尚未受派的会话会提出具体分工，请你选择是否由它主控本批工作。主控核对现有负责人，决定沿用会话或按授权新开。执行会话恢复时继续原分工，按授权回报可审版本或阻塞。主控也能从 Task 找回漏报的交付，核对对应版本后再集成。[协作与验收记录](planning/thread-coordination-task.md)
 
 ## 项目接入与持久化
 

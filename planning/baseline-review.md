@@ -1,3 +1,7 @@
+# Independent chat coordination · 1.20.0
+
+At the 1.19.0 input commit `1cc75dc`, the workflow delegates bounded work to subagents and records its inputs, write ownership and independent review. The observed Codex desktop host exposes separate actions for creating, messaging, reading and waiting on independent chats. Creating a separate chat requires an explicit user request. Sending to an existing chat requires human authorization covering that destination. Prior project observations include delivery to a running coordinator and recovery by reading the worker's result. The 1.20.0 candidate documents one coordinator per batch, bounded execution roles, authorized returns and version-specific review with artifact retrieval. A fresh Codex process discovered the enabled user-scope copy. Six simulated scenarios exercised the guidance. Idle-chat wake-up and cross-host availability remain unverified. [Spec](traceability.md) · [Task and verification](thread-coordination-task.md)
+
 # Plan Mode in Spec interviews · 1.19.0
 
 The 1.19.0 guidance uses the mode reported by the host. An active Plan Mode supports goal clarification, option comparison and open questions. Default, inactive or unsupported sessions use the existing interview. If a host restricts writing, the agent identifies unsaved outcomes and reconciles them with the authoritative records when writes resume. [Requirements interview](../references/requirements-interview.md) · [Implementation and evidence](plan-mode-task.md)

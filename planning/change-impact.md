@@ -1,5 +1,9 @@
 # Current Impact Analysis Entry
 
+## Independent chat coordination · 2026-12-06
+
+The skill entry, implementation reference and adoption guidance define batch roles, reuse decisions, reporting and recovery. The managed AGENTS template carries the entry to adopting projects. The existing installer refreshes this repository’s managed block. Release metadata and the public README expose the new minor version. The project manifest links the authorized scope to the guidance tests, current baseline, Spec and execution record. Host tools and human authorization govern messaging. [Spec r1](traceability.md) · [Plan and Task](thread-coordination-task.md)
+
 ## Windows Actions checker console encoding defect / 2026-11-30
 
 Task: [TASK-WIN-OUTPUT-01](windows-ci-output-task.md). Affected checker: `scripts/check_project.py`; CLI contract: `docs/contracts.md`. Uploaded Windows report: `work/hosted-46345494863-15343882728.json`; runner log: `work/hosted-job-141606751594.log`.
