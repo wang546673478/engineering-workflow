@@ -2,7 +2,7 @@
 name: engineering-workflow
 description: Guide software features, module changes and defect investigation, including cause-directed fixes, follow-up decisions, project takeover, implementation and documentation. Use when behavior, permissions, billing or data relationships may change; continue an adopted project's active workflow without another skill mention.
 metadata:
-  version: 1.20.0
+  version: 1.21.0
 ---
 
 # 代码工程工作流
@@ -42,6 +42,8 @@ metadata:
 工程任务的各阶段都要把可独立交付的调查、需求整理、规划、实现、文档、验证和交接工作实际分派给一个或多个子智能体；小修复也适用。主智能体按风险、依赖、并发名额和写入资源分工，整合结果并对最终交付负责。需要独立复核时，安排未参与相应内容编写或实现的子智能体；主智能体处理发现和分歧，确认结论覆盖当前终稿。并行工作须隔离文件、环境和共享资源，不能隔离时安排单写者或串行执行。用户决定和项目要求的人类批准仍由用户作出。宿主有空余名额时直接新建并委派；名额已满时复用符合独立性条件的空闲子智能体，或在名额释放后继续。宿主不支持委派时记录限制，遵循项目已有路径，并继续其他已授权的独立工作。详见[实施流程](references/implementation-workflow.md)。
 
 遇到适合在独立会话中多轮推进、且需统一交付的工作，先查现有 Task 确认本批角色。尚未受派且用户未明确指定主控时，说明建议分工和双向回报范围，由用户选择是否由当前会话主控。每批登记一个主控会话。执行会话按派工开始和恢复，新的跨会话依赖交由主控协调。主控检查相关会话后决定复用、新开或使用子智能体，并主动复核执行会话交回的版本和证据。新建和发信遵循宿主能力和用户授权。详见[独立会话协作](references/implementation-workflow.md#coordinating-independent-chats)。
+
+用户表示阶段结束，或本批在办实施已结束且负责人均已交回成果时，主控先做只读盘点，在现有 Task 对齐交付版本、去向、未结事项和下一位负责人。按项目指定的交付位置取回复验，涉及部署时核对实际运行版本与配置来源。会话、分支及工作树的收尾按各对象的授权和项目保留规则执行。在办批次显式采用新 skill 时，只同步受影响会话，并分别核对安装和实际读取证据。详见[多会话阶段收尾](references/implementation-workflow.md#closing-a-coordinated-batch)。
 
 首次接管已有代码且缺少完整、有效的全局基线时，按以下阶段执行，不得把局部页面探索当作完成整体接管：
 

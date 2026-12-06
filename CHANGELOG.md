@@ -1,4 +1,9 @@
-# 1.20.0 / Unreleased
+# 1.21.0 / Unreleased
+
+- Add a closeout procedure for coordinated work. The coordinator reconciles deliveries and outstanding owners, retrieves the intended remote revision and required artifacts, and verifies the handoff before proposing cleanup.
+- Track chat archival, branch retention and worktree recovery by object and authorization. Record which active chats have actually adopted an updated skill.
+
+# 1.20.0 / 2026-12-07
 
 - Add opt-in coordination for independent project chats. The current chat proposes a concrete split, checks existing owners before opening new work, and restores each participant’s role from the batch Task.
 - Document authorized worker reports and coordinator recovery of missing or stale reports. Review and integration outcomes refer to the actual delivered revision.

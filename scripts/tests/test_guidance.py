@@ -166,13 +166,19 @@ class GuidanceTests(unittest.TestCase):
             self.assertEqual(updated.count(guidance.START), 1)
             self.assertIn("`planning` 或项目已有权威状态文件", updated)
 
-    def test_adoption_installs_a_resolvable_coordination_reference(self):
+    def test_adoption_installs_resolvable_coordination_references(self):
         root = SCRIPTS.parent
         reference = "references/implementation-workflow.md"
-        heading = "Coordinating independent chats"
-        link = f"{reference}#{heading.lower().replace(' ', '-')}"
-        self.assertIn(f"]({link})", (root / "SKILL.md").read_text(encoding="utf-8"))
-        self.assertIn(f"## {heading}", (root / reference).read_text(encoding="utf-8").splitlines())
+        sections = {
+            f"{reference}#coordinating-independent-chats": "## Coordinating independent chats",
+            f"{reference}#closing-a-coordinated-batch": "### Closing a coordinated batch",
+        }
+        skill = (root / "SKILL.md").read_text(encoding="utf-8")
+        headings = (root / reference).read_text(encoding="utf-8").splitlines()
+        for link, heading in sections.items():
+            with self.subTest(link=link):
+                self.assertIn(f"]({link})", skill)
+                self.assertIn(heading, headings)
 
         with tempfile.TemporaryDirectory() as tmp:
             project = Path(tmp)
@@ -183,7 +189,8 @@ class GuidanceTests(unittest.TestCase):
             subprocess.run(command, check=True, capture_output=True)
             upgraded = rules.read_text(encoding="utf-8")
             self.assertIn("Team rules", upgraded)
-            self.assertEqual(upgraded.count(link), 1)
+            for link in sections:
+                self.assertEqual(upgraded.count(link), 1, link)
             subprocess.run(command, check=True, capture_output=True)
             self.assertEqual(rules.read_text(encoding="utf-8"), upgraded)
 

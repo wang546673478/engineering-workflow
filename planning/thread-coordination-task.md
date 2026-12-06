@@ -2,7 +2,7 @@
 
 ## 当前状态
 
-2026-12-06（Asia/Shanghai）。目前覆盖 `REQ-COORD-01` 至 `REQ-COORD-04` 和 `AT-COORD-01` 至 `AT-COORD-04`。实施、发布和本地更新已获用户授权。Plan r2 和 Task 设计 r2 已获独立复核。指导、采用模板、测试和本地 1.20.0 已更新。发布进度以实际 Git 提交和本批验证回执为准。[独立会话协作 Spec r1](traceability.md)
+已于 2026-12-07（Asia/Shanghai）完成实施、GitHub 发布和本地用户级更新。发布提交为 `0b8fcf211414549fd2a6f87262afba17e974b857`，已审阅树为 `fb993c40d59b2852b98b04fab0d471c3a60b155a`。暂存及提交后检查均通过，GitHub 的 Ubuntu、Windows 和汇总作业通过，仓外新 Codex 进程发现唯一启用的 1.20.0。原始本地收据为 `work/coord-1.20/delivery.json`。[发布提交](https://github.com/wang546673478/engineering-workflow/commit/0b8fcf211414549fd2a6f87262afba17e974b857) · [托管检查](https://github.com/wang546673478/engineering-workflow/actions/runs/47673912373)
 
 依据为 [当前事实基线](baseline-review.md) 与本次实际读到的 1.19.0。`main` 的输入提交是 `1cc75dcb933ada7b9b7efb385cd71ce75adf9007`，Git tree 是 `639dd593e1617ad7d55b1dc236222256a608a9ea`。规划时安装目录就是这份检出，`origin` 指向 `https://github.com/wang546673478/engineering-workflow.git`。工作区的讨论记录由主智能体维护，实施时随本批授权范围整合。
 

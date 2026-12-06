@@ -1,5 +1,9 @@
 # Current Impact Analysis Entry
 
+## Coordinated batch closeout · 2026-12-07
+
+The worker and coordinator entry points, adoption template, installer coverage and release metadata gain the closeout route. The project keeps all three required checks. The previous coordination Task now reflects the verified 1.20.0 publication. Project-defined refs, deployment artifacts and user permissions supply the inputs for the new guidance. [Spec](traceability.md) · [Current Plan and Task](batch-closeout-task.md)
+
 ## Independent chat coordination · 2026-12-06
 
 The skill entry, implementation reference and adoption guidance define batch roles, reuse decisions, reporting and recovery. The managed AGENTS template carries the entry to adopting projects. The existing installer refreshes this repository’s managed block. Release metadata and the public README expose the new minor version. The project manifest links the authorized scope to the guidance tests, current baseline, Spec and execution record. Host tools and human authorization govern messaging. [Spec r1](traceability.md) · [Plan and Task](thread-coordination-task.md)

@@ -3,8 +3,8 @@
   "workflow": {
     "active_baseline": "BASELINE",
     "active_spec": "TRACE",
-    "active_plan": "COORD_TASK",
-    "active_task": "TASK-COORD-01",
+    "active_plan": "CLOSE_TASK",
+    "active_task": "TASK-CLOSE-01",
     "policy_version": "delta-v1"
   },
   "environment": {
@@ -614,6 +614,12 @@
     {
       "id": "COORD_TASK",
       "path": "planning/thread-coordination-task.md",
+      "kind": "task",
+      "required": true
+    },
+    {
+      "id": "CLOSE_TASK",
+      "path": "planning/batch-closeout-task.md",
       "kind": "task",
       "required": true
     }
@@ -1391,6 +1397,26 @@
     },
     {
       "id": "REQ-COORD-04",
+      "document": "TRACE",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-CLOSE-01",
+      "document": "TRACE",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-CLOSE-02",
+      "document": "TRACE",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-CLOSE-03",
+      "document": "TRACE",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-CLOSE-04",
       "document": "TRACE",
       "index": "TRACE"
     }
@@ -2194,6 +2220,26 @@
     },
     {
       "id": "AT-COORD-04",
+      "document": "TRACE",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-CLOSE-01",
+      "document": "TRACE",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-CLOSE-02",
+      "document": "TRACE",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-CLOSE-03",
+      "document": "TRACE",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-CLOSE-04",
       "document": "TRACE",
       "index": "TRACE"
     }
@@ -8632,7 +8678,7 @@
       "depends_on": [
         "TASK-WIN-OUTPUT-01"
       ],
-      "status": "in_progress",
+      "status": "complete",
       "impact_document": "COORD_TASK",
       "required_checks": [
         "TEST",
@@ -8734,6 +8780,113 @@
           ]
         }
       }
+    },
+    {
+      "id": "TASK-CLOSE-01",
+      "batch_id": "TASK-CLOSE-01-BATCH-01",
+      "scale": "feature",
+      "requirement_ids": [
+        "REQ-CLOSE-01",
+        "REQ-CLOSE-02",
+        "REQ-CLOSE-03",
+        "REQ-CLOSE-04"
+      ],
+      "acceptance_ids": [
+        "AT-CLOSE-01",
+        "AT-CLOSE-02",
+        "AT-CLOSE-03",
+        "AT-CLOSE-04"
+      ],
+      "module_ids": [
+        "instructions",
+        "governance",
+        "tests"
+      ],
+      "depends_on": [
+        "TASK-COORD-01"
+      ],
+      "status": "in_progress",
+      "impact_document": "CLOSE_TASK",
+      "required_checks": [
+        "TEST",
+        "COMPILE",
+        "GUIDANCE-COMPILE"
+      ],
+      "approval_required": true,
+      "approval": {
+        "status": "approved",
+        "evidence": "planning/batch-closeout-task.md",
+        "scope": "Implement the four confirmed closeout requirements, publish the upgrade to GitHub and update the local skill under the existing release gates."
+      },
+      "artifact_links": {
+        "baseline": "BASELINE",
+        "spec": "TRACE",
+        "plan": "CLOSE_TASK",
+        "task": "CLOSE_TASK",
+        "traceability": "TRACE"
+      },
+      "artifact_revisions": {
+        "baseline": "1.20.0 at 0b8fcf211414549fd2a6f87262afba17e974b857",
+        "spec": "Closeout Spec r1",
+        "plan": "Closeout Plan r2",
+        "task": "Closeout Task design r2"
+      },
+      "skill_review": {
+        "catalog_source": "Current session skills catalog",
+        "checked_at": "2026-12-07 Asia/Shanghai",
+        "scope": "Workflow closeout, guidance validation and user-scope release",
+        "recheck": "Rechecked for the new batch and delivery scope.",
+        "candidates": [
+          {
+            "id": "engineering-workflow",
+            "source": "SKILL.md",
+            "version_or_release_date": "1.20.0",
+            "decision": "adopted",
+            "reason": "Project authority, role boundaries and publication gates.",
+            "evidence": [
+              "planning/batch-closeout-task.md"
+            ]
+          },
+          {
+            "id": "skill-creator",
+            "source": "Codex .system/skill-creator/SKILL.md",
+            "version_or_release_date": "not provided",
+            "decision": "adopted",
+            "reason": "Guidance design, structure validation and independent scenarios.",
+            "evidence": [
+              "planning/batch-closeout-task.md"
+            ]
+          }
+        ]
+      },
+      "documentation_impact": {
+        "batch-closeout": {
+          "when_paths": [
+            "SKILL.md",
+            "references/implementation-workflow.md",
+            "references/project-agents-clauses.md",
+            "assets/templates/AGENTS.engineering.md",
+            "AGENTS.md",
+            "README.md",
+            "VERSION",
+            "CHANGELOG.md",
+            "agents/openai.yaml",
+            "scripts/tests/test_guidance.py",
+            "engineering-manifest.json",
+            "planning/thread-coordination-task.md",
+            "planning/traceability.md",
+            "planning/baseline-review.md",
+            "planning/change-impact.md",
+            "planning/batch-closeout-task.md"
+          ],
+          "document_ids": [
+            "BASELINE",
+            "IMPACT",
+            "TRACE",
+            "CLOSE_TASK"
+          ]
+        }
+      }
     }
   ],
   "control_plane": {
@@ -8763,8 +8916,8 @@
       "CONTRACT",
       "FLOW"
     ],
-    "source_revision": "historical application-fact baseline 72c75f9b37b7669619d7dceca821de5ba90c3024; guidance 1.20.0 candidate based on 1.19.0 at 1cc75dcb933ada7b9b7efb385cd71ce75adf9007",
-    "scope": "BASELINE-ISSUE23-02 plus Issue24 and the approved 1.12.0 workflow-efficiency guidance. The 1.12.0 task records separate full gates for content, committed content and a later publication-receipt tree. The source guidance required final convergence but did not explain candidate-tree freeze or post-gate receipt storage. This correction adds exact commit/tree binding and a policy-aware receipt path while preserving all prior approval, command, timeout, coverage, checker and CI requirements. The 1.18.0 delegation rules and 1.19.0 Plan Mode interview guidance are described in the Baseline and their linked Tasks. The 1.20.0 coordination guidance and its verification boundaries are recorded in BASELINE and COORD_TASK."
+    "source_revision": "historical application-fact baseline 72c75f9b37b7669619d7dceca821de5ba90c3024; guidance 1.21.0 candidate based on published 1.20.0 at 0b8fcf211414549fd2a6f87262afba17e974b857",
+    "scope": "BASELINE-ISSUE23-02 plus Issue24 and the approved 1.12.0 workflow-efficiency guidance. The 1.12.0 task records separate full gates for content, committed content and a later publication-receipt tree. The source guidance required final convergence but did not explain candidate-tree freeze or post-gate receipt storage. This correction adds exact commit/tree binding and a policy-aware receipt path while preserving all prior approval, command, timeout, coverage, checker and CI requirements. The 1.18.0 delegation rules and 1.19.0 Plan Mode interview guidance are described in the Baseline and their linked Tasks. The 1.20.0 coordination guidance and its verification boundaries are recorded in BASELINE and COORD_TASK. Batch closeout guidance and its applicability are recorded in CLOSE_TASK."
   },
   "exclude_paths": [
     ".git",
