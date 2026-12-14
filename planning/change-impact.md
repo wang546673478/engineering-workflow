@@ -1,5 +1,13 @@
 # Current Impact Analysis Entry
 
+## Prompt refinement follow-up · 2026-12-14
+
+[Spec r2](traceability.md) extends the same patch to clarify who authorized an action and when to repeat affected planning review. The skill, its implementation and planning references, and the adoption template carry these instructions. The installer updates the managed block only. The checker, schema, required commands, approval mechanism, interfaces, data stores and release scope are unchanged. Existing projects can adopt the updated template through their normal process. [Rework and verification](prompt-refinement-task.md)
+
+## Prompt refinement · 2026-12-14
+
+The [five requirements](traceability.md) touch the default prompt, project adoption text, communication and record handling. The template supplies the managed block. Existing projects retain their own files until an authorized refresh. No installer logic, dependencies, module edges, service interfaces, data flows, schema, test policy, reviewer roles or permissions change. Inspected the installer, guidance tests, manifest and workflow references. [Plan, checks and release](prompt-refinement-task.md)
+
 ## Coordinated batch closeout · 2026-12-07
 
 The worker and coordinator entry points, adoption template, installer coverage and release metadata gain the closeout route. The project keeps all three required checks. The previous coordination Task now reflects the verified 1.20.0 publication. Project-defined refs, deployment artifacts and user permissions supply the inputs for the new guidance. [Spec](traceability.md) · [Current Plan and Task](batch-closeout-task.md)

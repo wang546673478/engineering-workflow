@@ -1,3 +1,9 @@
+# 1.21.1 / Unreleased
+
+- Shorten the default prompt, project introduction and decision guidance. Keep the artifact ownership rules in one place in the skill.
+- Explain what remains unsaved during read-only work, when writing is unauthorized or when saving fails. Existing approval and verification requirements still apply.
+- Attribute relayed instructions to their source and reuse only verifiable user authorization within its scope. Review materially revised plans and their affected dependencies before resuming implementation.
+
 # 1.21.0 / Unreleased
 
 - Add a closeout procedure for coordinated work. The coordinator reconciles deliveries and outstanding owners, retrieves the intended remote revision and required artifacts, and verifies the handoff before proposing cleanup.

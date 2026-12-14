@@ -1,5 +1,5 @@
 interface:
   display_name: "Engineering Workflow"
   short_description: "Trace causes, maintain baselines and verify scoped changes"
-  default_prompt: "Use $engineering-workflow to trace confirmed defect causes, maintain a current baseline, and plan cause-directed fixes with task-scoped verification."
-  version: "1.21.0"
+  default_prompt: "Use $engineering-workflow to maintain the baseline, trace defect causes, and plan root-cause fixes with scoped verification."
+  version: "1.21.1"

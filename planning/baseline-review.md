@@ -1,3 +1,19 @@
+# Prompt refinement · 1.21.1 candidate, Spec r2
+
+The skill and adoption template now distinguish verifiable user authorization from coordinator assignments, recommendations and reviews. The implementation reference explains how to trace a relay. The planning reference covers material rework, independent review before resuming affected work, and reuse of valid reviews for unchanged work. These are behavioral instructions. The checker cannot certify speaker identity or review order. [Task and simulation evidence](prompt-refinement-task.md)
+
+# Prompt refinement · rework input
+
+On 2026-12-14 an isolated exercise on tree `0b0594a69dc753382aba401d8e87249629eb834c` found a dispatch recorded as user authorization and a revised plan implemented before independent review. The exercise corrected the attribution and recorded the actual order. Its later code review only covered the implementation. The previous candidate already required scoped authorization and planning review. The exercise did not establish that shortening the prompts caused either issue. [Spec r2](traceability.md) · [Task](prompt-refinement-task.md)
+
+# Prompt refinement · initial 1.21.1 candidate
+
+The [five changes](traceability.md) shorten the default prompt, project introduction and user decision guidance. `SKILL.md` keeps the full artifact ownership mapping in its linked-artifacts section. The recording rule identifies read-only work, missing write authority and failed saves as reasons to report unsaved content. The template still renders the same managed block as the repository entry. [Verification and limits](prompt-refinement-task.md)
+
+# Engineering prompt baseline · 1.21.0 input
+
+GitHub `main` and the user installation pointed to `2229ec9b72a0c40e408295a299531a707dbbfab3` on 2026-12-14. The [1.21.0 run](https://github.com/wang546673478/engineering-workflow/actions/runs/47679192164) and existing delivery receipt identify that release. Its separate tracking patch remains outside this batch. The installer renders the template into the marked portion of `AGENTS.md`. The host prompt lives in `agents/openai.yaml`. `SKILL.md` defines artifact ownership, repeats the mapping during correction, specifies a one-sentence term explanation and calls out save failures. [Spec](traceability.md) · [Task](prompt-refinement-task.md)
+
 # Coordinated batch closeout · 1.21.0
 
 The published 1.20.0 workflow covers dispatch, return messages, verification and coordinator handoff. Its [release record](thread-coordination-task.md) binds commit `0b8fcf2` to the reviewed tree, CI run and local installation. A clean integration checkout can coexist with work on another branch and with a required configuration available only in a deployment archive. The 1.21.0 guidance uses the remote delivery revision and linked artifacts to substantiate the handoff, records resource dispositions separately, and identifies adoption evidence for affected active chats. [Spec](traceability.md) · [Plan and verification](batch-closeout-task.md)
