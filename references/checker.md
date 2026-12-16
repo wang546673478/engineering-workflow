@@ -1,5 +1,15 @@
 # 项目自动检查
 
+## 定位检查失败
+
+先用本次原始报告和调用记录查明失败原因与下一步。报告足够时无需通读检查器。
+
+1. 核对 `mode`、`tool_version`、检查对象及源码版本。按 `--task`、`ENGINEERING_TASK_ID`、当时清单的 `workflow.active_task` 依次确定任务。按实际调用核对基点或提交。`commit`、`committed` 通过后再核对 `verified_tree` 和 `verification_head`。
+2. 查看 `errors`、`required_checks_satisfied` 和 `checks` 中未通过的项。按 `rule_id`、`required`、`status`、`checked_scope` 和 `evidence` 区分失败、部分完成、跳过和不支持，查明阻塞原因。对已执行的声明命令，按 ID 从同一版本清单核对原命令和超时，结合报告中的 `command_sha256`、`working_directory`、`returncode` 和 `timed_out` 等可用证据判断。报告省略原始参数和命令输出。
+3. 证据不足或相互矛盾时，按缺口查对应运行日志、规则说明或源码。长输出被截断时按检查项或行号补取缺失部分，将远端查询等无关输出分开。仍无法定位时说明缺少的证据。
+
+分开报告清单检查与业务验证。清单通过而必需的业务测试缺失时，交付验证仍未完成。
+
 ## 结构化批准证据合同
 
 1.8.0增加可选 `workflow.approval_policy`：`{"record_contract":1,"enforcement":"diagnostic","sequence_enforcement":"diagnostic","minimum_checker_version":"1.8.0"}`。未声明policy的旧清单仍按原规则检查，另给非必需 `approval-evidence:partial / legacy_unverified`。新初始化和显式legacy迁移默认diagnostic，缺字段给非必需partial；明确选择strict后，证据缺口是required fail并阻止声明命令执行。pending允许自主调查；已声称approved的记录不能因处在调查阶段逃避结构核对。既有stage、task approval、依赖、文档影响、测试/超时及树复核继续执行。

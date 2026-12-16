@@ -1,6 +1,6 @@
 # Engineering Workflow
 
-Version: `1.21.1` · License: [MIT](LICENSE) · Changes: [CHANGELOG.md](CHANGELOG.md)
+Version: `1.22.0` · License: [MIT](LICENSE) · Changes: [CHANGELOG.md](CHANGELOG.md)
 
 一个面向软件工程与持续需求讨论的 Codex skill。它帮助 Agent 从功能变化的讨论开始，维护需求、模块关系、接口契约、业务流程、数据库字典和验证证据。
 
@@ -45,7 +45,11 @@ python <skill-dir>/scripts/install_agents_guidance.py --root <project>
 
 `AGENTS.md` 保存共享规则；项目现有清单和状态文件保存联动的 Global Baseline、Spec、Plan、Task、决定、进度、影响分析、验证及交接。新清单通过活动指针和任务 `artifact_links` 连接这些工件。安装器始终更新 `AGENTS.md`；显式追加 `--file CLAUDE.md` 或 `--file .github/copilot-instructions.md` 时，只写指向它的相对链接。其他 agent 按实际规则文件格式和加载范围接入；Cursor 等宿主可能需要专有文件扩展名或前言，普通 Markdown 引用不代表自动加载。不要把规则目录作为 `--file` 传入。
 
-安装器只处理规则入口；清单尚缺时明确报告接入未完成。adoption helper 可一并生成真实 JSON manifest 和入口，Markdown 任务索引不能作为 JSON manifest。接入时记录 skill/checker 来源、版本和当前任务路径；开始、恢复、接手、上下文压缩或不完整、切换 agent、范围变化时，重新读取 skill 正文、适用引用与状态文件，并核对工作树；范围变化还要重新做 `skill_review` 和影响分析。小修复复用现有记录，避免重复建档。
+安装器只处理规则入口。缺少清单时接入仍未完成，可用接入工具生成真实 JSON 清单。首次接入记录技能来源、版本或提交、当前任务与状态文件路径。
+
+同一任务中，普通续答、等待和重复回报可复用仍有效的资料。即使版本相同，新失败也要复查。开始、接手、恢复中断、上下文压缩或缺失、换代理和范围改变时，从实际来源重读正文与适用引用，核对工作树和当前记录。新任务检查技能，范围、交付物、技术类别、目录或采用版本变化时重新筛选并更新 `skill_review` 和影响分析。
+
+检查失败时先按[原始报告定位](references/checker.md#定位检查失败)。多人协作按需[协调远端监测](references/implementation-workflow.md#remote-monitoring)，合入、推送、发布前分别核对最新目标。高风险回归要能检出目标缺陷。部分交付按功能说明环境、版本和验证范围。
 
 完整接入示例：
 

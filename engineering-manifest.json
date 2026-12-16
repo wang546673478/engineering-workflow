@@ -2,9 +2,9 @@
   "schema_version": 1,
   "workflow": {
     "active_baseline": "BASELINE",
-    "active_spec": "TRACE",
-    "active_plan": "PROMPT_TASK",
-    "active_task": "TASK-PROMPT-01",
+    "active_spec": "LS_SPEC",
+    "active_plan": "LS_PLAN",
+    "active_task": "TASK-LS-01",
     "policy_version": "delta-v1"
   },
   "environment": {
@@ -626,6 +626,24 @@
     {
       "id": "PROMPT_TASK",
       "path": "planning/prompt-refinement-task.md",
+      "kind": "task",
+      "required": true
+    },
+    {
+      "id": "LS_SPEC",
+      "path": "planning/long-session-spec.md",
+      "kind": "spec",
+      "required": true
+    },
+    {
+      "id": "LS_PLAN",
+      "path": "planning/long-session-plan.md",
+      "kind": "plan",
+      "required": true
+    },
+    {
+      "id": "LS_TASK",
+      "path": "planning/long-session-task.md",
       "kind": "task",
       "required": true
     }
@@ -1459,6 +1477,41 @@
     {
       "id": "REQ-PROMPT-07",
       "document": "TRACE",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-LS-01",
+      "document": "LS_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-LS-02",
+      "document": "LS_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-LS-03",
+      "document": "LS_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-LS-04",
+      "document": "LS_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-LS-05",
+      "document": "LS_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-LS-06",
+      "document": "LS_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "REQ-LS-07",
+      "document": "LS_SPEC",
       "index": "TRACE"
     }
   ],
@@ -2317,6 +2370,41 @@
     {
       "id": "AT-PROMPT-07",
       "document": "TRACE",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-LS-01",
+      "document": "LS_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-LS-02",
+      "document": "LS_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-LS-03",
+      "document": "LS_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-LS-04",
+      "document": "LS_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-LS-05",
+      "document": "LS_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-LS-06",
+      "document": "LS_SPEC",
+      "index": "TRACE"
+    },
+    {
+      "id": "AT-LS-07",
+      "document": "LS_SPEC",
       "index": "TRACE"
     }
   ],
@@ -9071,6 +9159,121 @@
           ]
         }
       }
+    },
+    {
+      "id": "TASK-LS-01",
+      "batch_id": "TASK-LS-01-BATCH-01",
+      "scale": "minor",
+      "requirement_ids": [
+        "REQ-LS-01",
+        "REQ-LS-02",
+        "REQ-LS-03",
+        "REQ-LS-04",
+        "REQ-LS-05",
+        "REQ-LS-06",
+        "REQ-LS-07"
+      ],
+      "acceptance_ids": [
+        "AT-LS-01",
+        "AT-LS-02",
+        "AT-LS-03",
+        "AT-LS-04",
+        "AT-LS-05",
+        "AT-LS-06",
+        "AT-LS-07"
+      ],
+      "module_ids": [
+        "instructions",
+        "tests",
+        "governance"
+      ],
+      "depends_on": [],
+      "status": "in_progress",
+      "impact_document": "LS_TASK",
+      "required_checks": [
+        "TEST",
+        "COMPILE",
+        "GUIDANCE-COMPILE"
+      ],
+      "approval_required": true,
+      "approval": {
+        "status": "approved",
+        "evidence": "planning/long-session-task.md",
+        "scope": "Implement the seven requirements of Long Session Spec r1, verify and publish to GitHub main, and update the user installation. Protected changes remain subject to review of the specific diff."
+      },
+      "artifact_links": {
+        "baseline": "BASELINE",
+        "spec": "LS_SPEC",
+        "plan": "LS_PLAN",
+        "task": "LS_TASK",
+        "traceability": "TRACE"
+      },
+      "artifact_revisions": {
+        "baseline": "1.21.1 at 6376f808cb2ed3d1ac4a265a05a2faca170e0cad",
+        "spec": "Long Session Spec r1",
+        "plan": "Long Session Plan r1",
+        "task": "Long Session Task r1"
+      },
+      "skill_review": {
+        "catalog_source": "Current session skills catalog",
+        "checked_at": "2026-12-16 Asia/Shanghai",
+        "scope": "Long-session workflow, verification and delivery",
+        "recheck": "Reviewed the current catalog, release 1.21.1, relevant references and skill-creator for the expanded implementation scope.",
+        "candidates": [
+          {
+            "id": "engineering-workflow",
+            "source": "SKILL.md",
+            "version_or_release_date": "1.21.1",
+            "decision": "adopted",
+            "reason": "Project authority, implementation and release gates.",
+            "evidence": [
+              "planning/long-session-task.md"
+            ]
+          },
+          {
+            "id": "skill-creator",
+            "source": "Codex .system/skill-creator/SKILL.md",
+            "version_or_release_date": "not provided",
+            "decision": "adopted",
+            "reason": "Skill structure and behavior review.",
+            "evidence": [
+              "planning/long-session-task.md"
+            ]
+          }
+        ]
+      },
+      "documentation_impact": {
+        "long-session": {
+          "when_paths": [
+            "SKILL.md",
+            "references/implementation-workflow.md",
+            "references/checker.md",
+            "references/project-agents-clauses.md",
+            "assets/templates/AGENTS.engineering.md",
+            "AGENTS.md",
+            "scripts/tests/test_guidance.py",
+            "agents/openai.yaml",
+            "README.md",
+            "VERSION",
+            "CHANGELOG.md",
+            "engineering-manifest.json",
+            "planning/baseline-review.md",
+            "planning/traceability.md",
+            "planning/change-impact.md",
+            "planning/long-session-spec.md",
+            "planning/long-session-plan.md",
+            "planning/long-session-task.md"
+          ],
+          "document_ids": [
+            "BASELINE",
+            "IMPACT",
+            "TRACE",
+            "LS_SPEC",
+            "LS_PLAN",
+            "LS_TASK"
+          ]
+        }
+      }
     }
   ],
   "control_plane": {
@@ -9100,8 +9303,8 @@
       "CONTRACT",
       "FLOW"
     ],
-    "source_revision": "historical application-fact baseline 72c75f9b37b7669619d7dceca821de5ba90c3024; guidance 1.21.1 candidate based on published 1.21.0 at 2229ec9b72a0c40e408295a299531a707dbbfab3",
-    "scope": "BASELINE-ISSUE23-02 plus Issue24 and the approved 1.12.0 workflow-efficiency guidance. The 1.12.0 task records separate full gates for content, committed content and a later publication-receipt tree. The source guidance required final convergence but did not explain candidate-tree freeze or post-gate receipt storage. This correction adds exact commit/tree binding and a policy-aware receipt path while preserving all prior approval, command, timeout, coverage, checker and CI requirements. The 1.18.0 delegation rules and 1.19.0 Plan Mode interview guidance are described in the Baseline and their linked Tasks. The 1.20.0 coordination guidance and its verification boundaries are recorded in BASELINE and COORD_TASK. Batch closeout guidance and its applicability are recorded in CLOSE_TASK. Prompt changes are scoped in PROMPT_TASK."
+    "source_revision": "historical application-fact baseline 72c75f9b37b7669619d7dceca821de5ba90c3024; guidance 1.22.0 candidate based on 1.21.1 at 6376f808cb2ed3d1ac4a265a05a2faca170e0cad",
+    "scope": "BASELINE-ISSUE23-02 plus Issue24 and the approved 1.12.0 workflow-efficiency guidance. The 1.12.0 task records separate full gates for content, committed content and a later publication-receipt tree. The source guidance required final convergence but did not explain candidate-tree freeze or post-gate receipt storage. This correction adds exact commit/tree binding and a policy-aware receipt path while preserving all prior approval, command, timeout, coverage, checker and CI requirements. The 1.18.0 delegation rules and 1.19.0 Plan Mode interview guidance are described in the Baseline and their linked Tasks. The 1.20.0 coordination guidance and its verification boundaries are recorded in BASELINE and COORD_TASK. Batch closeout guidance and its applicability are recorded in CLOSE_TASK. Prompt changes are scoped in PROMPT_TASK. Long-session guidance, recovery and validation are scoped in LS_TASK."
   },
   "exclude_paths": [
     ".git",

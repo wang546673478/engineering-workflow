@@ -1,3 +1,7 @@
+# Long sessions · 2026-12-16
+
+[Spec r1](long-session-spec.md) affects the workflow entry point, project template and managed block, project clauses, implementation and checker references, README, guidance tests, version metadata and task mappings. Existing projects can refresh the managed block through the existing installer. No automatic updates or additional project checks. The checker, installer code, control paths, timeouts, CI, API, data flows and schema are unchanged. [Plan](long-session-plan.md) · [Task](long-session-task.md)
+
 # Current Impact Analysis Entry
 
 ## Prompt refinement follow-up · 2026-12-14

@@ -1,3 +1,10 @@
+# 1.22.0 / Unreleased
+
+- Reuse valid task context and skill reviews during continuous work. Keep recovery checks and revisit new evidence even on an unchanged revision.
+- Start checker diagnosis from the original report. Coordinate remote monitoring and verify the latest target before each merge, push and release.
+- Shorten the skill and project entry points. Check whether high-risk regressions detect the intended failure and report partial deliveries by feature.
+- Existing projects keep their current entry points until refreshed. Checker behavior, required commands and approval rules are unchanged.
+
 # 1.21.1 / Unreleased
 
 - Shorten the default prompt, project introduction and decision guidance. Keep the artifact ownership rules in one place in the skill.

@@ -1,3 +1,7 @@
+# Long sessions · 1.22.0 candidate
+
+The verified input is 1.21.1 at `6376f808cb2ed3d1ac4a265a05a2faca170e0cad`. Its instructions already permitted baseline reuse and scoped checks. The candidate distinguishes continuous work from recovery, routes failures to primary evidence, and coordinates monitoring. It adds guidance for isolating a regression condition and for reporting partial deliveries. These are instructions for the agent. The existing checker cannot infer which passages a person read, whether a failure had the intended cause or which feature is live. [Task and evidence](long-session-task.md)
+
 # Prompt refinement · 1.21.1 candidate, Spec r2
 
 The skill and adoption template now distinguish verifiable user authorization from coordinator assignments, recommendations and reviews. The implementation reference explains how to trace a relay. The planning reference covers material rework, independent review before resuming affected work, and reuse of valid reviews for unchanged work. These are behavioral instructions. The checker cannot certify speaker identity or review order. [Task and simulation evidence](prompt-refinement-task.md)

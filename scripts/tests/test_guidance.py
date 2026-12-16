@@ -1,6 +1,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -165,6 +166,29 @@ class GuidanceTests(unittest.TestCase):
             updated = path.read_text(encoding="utf-8")
             self.assertEqual(updated.count(guidance.START), 1)
             self.assertIn("`planning` 或项目已有权威状态文件", updated)
+
+    def test_repository_guidance_matches_template(self):
+        path = SCRIPTS.parent / "AGENTS.md"
+        block = guidance.block("engineering-manifest.json", "planning", "本仓库 SKILL.md")
+        self.assertEqual(guidance.prepare(path, block), path.read_bytes())
+
+    def test_project_entry_points_to_skill_references(self):
+        block = guidance.block("docs/project.json", "docs/tasks", "host/engineering-workflow/SKILL.md")
+        for source in ("docs/project.json", "docs/tasks", "host/engineering-workflow/SKILL.md", "skill_review"):
+            self.assertIn(source, block)
+        routes = re.findall(r"`(references/[\w-]+\.md)(?:#([\w-]+))?`", block)
+        self.assertTrue({
+            "references/requirements-interview.md",
+            "references/baseline-linked-artifacts.md",
+            "references/implementation-workflow.md",
+            "references/checker.md",
+        }.issubset({path for path, _ in routes}))
+        for path, anchor in routes:
+            with self.subTest(path=path, anchor=anchor):
+                text = (SCRIPTS.parent / path).read_text(encoding="utf-8")
+                if anchor:
+                    headings = re.findall(r"^#+ (.+)$", text, re.MULTILINE)
+                    self.assertIn(anchor, {title.lower().replace(" ", "-") for title in headings})
 
     def test_adoption_installs_resolvable_coordination_references(self):
         root = SCRIPTS.parent

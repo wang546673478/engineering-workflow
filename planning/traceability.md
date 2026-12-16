@@ -1,3 +1,17 @@
+# Long sessions · Spec r1
+
+[Spec](long-session-spec.md) → [Plan](long-session-plan.md) → [TASK-LS-01](long-session-task.md) · [Baseline](baseline-review.md) · [Impact](change-impact.md)
+
+| Requirement | Acceptance | Scope |
+| --- | --- | --- |
+| REQ-LS-01 | AT-LS-01 | Continuity and recovery |
+| REQ-LS-02 | AT-LS-02 | Checker diagnosis |
+| REQ-LS-03 | AT-LS-03 | Remote monitoring |
+| REQ-LS-04 | AT-LS-04 | Entry point |
+| REQ-LS-05 | AT-LS-05 | Skill review |
+| REQ-LS-06 | AT-LS-06 | Regression sensitivity |
+| REQ-LS-07 | AT-LS-07 | Delivery status |
+
 # 工程提示词精简 · Spec r2
 
 2026-12-14，本版沿用下方 r1 的五项需求和全部既有约束，新增两项模拟中暴露的边界。用户的实施指示与模拟主控的技术说明分别记录在 [Task](prompt-refinement-task.md)。
